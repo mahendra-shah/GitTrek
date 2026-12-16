@@ -18,6 +18,14 @@ const TIER_ACCENTS: Record<
   string,
   { glow: string; glowSoft: string; bar: string; pillBg: string; pillText: string; text: string }
 > = {
+  Base: {
+    glow: "rgba(167,139,250,0.50)",
+    glowSoft: "rgba(167,139,250,0.16)",
+    bar: "#A78BFA",
+    pillBg: "rgba(167,139,250,0.20)",
+    pillText: "#DDD6FE",
+    text: "#DDD6FE",
+  },
   Bronze: {
     glow: "rgba(205,127,50,0.55)",
     glowSoft: "rgba(205,127,50,0.18)",
@@ -41,14 +49,6 @@ const TIER_ACCENTS: Record<
     pillBg: "rgba(255,215,0,0.22)",
     pillText: "#FFE769",
     text: "#FFE769",
-  },
-  Platinum: {
-    glow: "rgba(229,228,226,0.55)",
-    glowSoft: "rgba(229,228,226,0.18)",
-    bar: "#E5E4E2",
-    pillBg: "rgba(229,228,226,0.20)",
-    pillText: "#F2F1EF",
-    text: "#F2F1EF",
   },
   "Not earned": {
     glow: "rgba(136,136,136,0.30)",

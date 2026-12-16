@@ -58,17 +58,19 @@ export const BADGE_CONFIG: Record<BadgeKey, BadgeConfigEntry> = {
   },
   pairExtraordinaire: {
     tiers: [1, 10, 24, 48],
-    trackable: "medium",
-    estimated: true,
+    // GitHub's search has no co-author filter, and the real count includes private repositories that
+    // GitTrek cannot see, so we don't pretend to know it.
+    trackable: "none",
+    estimated: false,
     label: "Pair Extraordinaire",
     emoji: "👥",
     image: "https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/pair-extraordinaire-default.png",
     contributionNoun: "co-authored PRs",
-    description: "Earned by co-authoring pull requests using the 'Co-authored-by:' commit trailer. Encourages collaborative development.",
-    caveat: "Only counts PRs with 'Co-authored-by:' in the commit message. Alternative co-authoring formats may cause false negatives.",
+    description: "Awarded for co-authored commits on pull requests that get merged. GitHub can see this; GitTrek can't, because GitHub's public API has no way to search co-authors and your private repositories count too. Check the badge on your GitHub profile.",
+    caveat: "Not verifiable from public data. GitHub counts co-authored commits (the Co-authored-by trailer) on merged PRs, including private repositories.",
   },
   galaxyBrain: {
-    tiers: [1, 8, 16, 32],
+    tiers: [2, 8, 16, 32],
     trackable: "high",
     estimated: false,
     label: "Galaxy Brain",
@@ -97,7 +99,7 @@ export const BADGE_CONFIG: Record<BadgeKey, BadgeConfigEntry> = {
     emoji: "⚡",
     image: "https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/quickdraw-default.png",
     contributionNoun: "quick contributions",
-    description: "Awarded for closing an issue or merging a PR within 5 minutes of it being opened. Cannot be tracked via public API.",
+    description: "Awarded for closing an issue or PR within 5 minutes of opening it. GitHub shows it on your profile, but its API doesn't expose it, so GitTrek can't see it.",
     caveat: "Cannot be tracked via the GitHub API. Requires scanning timestamps of all PRs and issues, which exceeds practical API rate limits.",
   },
   publicSponsor: {
@@ -113,8 +115,10 @@ export const BADGE_CONFIG: Record<BadgeKey, BadgeConfigEntry> = {
   },
 } as const;
 
-// Tier names by index (0 = not earned, 1-4 = tier levels)
-export const TIER_LABELS = ["Not earned", "Bronze", "Silver", "Gold", "Platinum"] as const;
+// Tier names by index (0 = not earned, 1-4 = tier levels).
+// GitHub has four levels: the plain "base" badge, then Bronze, Silver and Gold. The numbers you see
+// on a profile (x2, x3, x4) are the tier index, so tier 3 is Silver. There is no Platinum.
+export const TIER_LABELS = ["Not earned", "Base", "Bronze", "Silver", "Gold"] as const;
 export type TierLabel = (typeof TIER_LABELS)[number];
 
 export const LOOP_URLS: Partial<Record<BadgeKey, string>> = {

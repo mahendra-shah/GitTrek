@@ -43,7 +43,7 @@ function ProfileHeader({ username, isOwnProfile, results, refreshing, onRefresh 
   const stats = [
     { v: count(results, "pullShark"), l: "merged PRs" },
     { v: count(results, "galaxyBrain"), l: "accepted answers" },
-    { v: count(results, "pairExtraordinaire"), l: "co-authored PRs" },
+    { v: count(results, "yolo"), l: "no-review merges" },
     { v: count(results, "starstruck"), l: "★ on best repo" },
   ];
 
@@ -74,7 +74,7 @@ function ProfileHeader({ username, isOwnProfile, results, refreshing, onRefresh 
           <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer">@{username}</a>
         </h2>
         <span className="gt-profile-title gt-px">
-          ◆ {lvl.title.toUpperCase()} · {earned} OF {total} BADGES EARNED
+          ◆ {lvl.title.toUpperCase()} · {earned} OF {total} VERIFIABLE BADGES
         </span>
         <span className="gt-xpbar" role="progressbar" aria-valuenow={lvl.percent} aria-valuemin={0} aria-valuemax={100} aria-label={`${lvl.percent}% to level ${lvl.level + 1}`}>
           <i style={{ width: `${lvl.percent}%` }} />
@@ -109,7 +109,7 @@ function ProfileHeader({ username, isOwnProfile, results, refreshing, onRefresh 
 function NextUnlock({ focus }: { focus: BadgeResult }) {
   const { config, tierResult, key } = focus;
   const next = tierResult.tier < 4 ? TIER_LABELS[tierResult.tier + 1] : "";
-  const target = tierResult.tier === 0 && config.tiers.length === 1 ? "unlock it" : `reach ${next}`;
+  const target = tierResult.tier === 0 ? "earn it" : `reach ${next}`;
   const url = LOOP_URLS[key];
   const external = url?.startsWith("http");
   return (
@@ -229,7 +229,9 @@ export function BadgeDashboard({ username, isOwnProfile }: Props) {
       </div>
 
       <p style={{ fontSize: 12, color: "var(--gt-text-subtle)", textAlign: "center", margin: "4px 0 0", lineHeight: 1.6 }}>
-        Counts use <strong>public activity only</strong>. Tier thresholds are community-verified, not officially documented by GitHub.
+        Counts use <strong>public activity only</strong>, so your GitHub profile may show more badges or higher tiers
+        (private repositories count there, and Quickdraw and Pair Extraordinaire can&apos;t be read from the public API).
+        Tier thresholds are community-verified, not officially documented by GitHub.
         Level and XP are GitTrek&apos;s own scoring. {XP_FORMULA_TEXT}
       </p>
     </div>

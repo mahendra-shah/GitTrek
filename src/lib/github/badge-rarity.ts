@@ -2,7 +2,7 @@ import type { BadgeKey } from "@/lib/github/badges";
 
 /**
  * Estimated % of active GitHub developers who have reached each tier of a given badge.
- * index 0 = not earned, 1..4 = Bronze..Platinum (% of devs at-or-above this tier).
+ * index 0 = not earned, 1..4 = Base, Bronze, Silver, Gold (% of devs at-or-above this tier).
  *
  * These are calibrated approximations from public data — treat as ballpark values.
  */

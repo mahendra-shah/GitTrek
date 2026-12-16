@@ -30,7 +30,7 @@ describe("calculateTier", () => {
   it("returns tier 1 at exactly the first threshold", () => {
     const result = calculateTier(2, thresholds);
     expect(result.tier).toBe(1);
-    expect(result.tierLabel).toBe("Bronze");
+    expect(result.tierLabel).toBe("Base");
     expect(result.nextThreshold).toBe(16);
     expect(result.needed).toBe(14);
   });
@@ -38,7 +38,7 @@ describe("calculateTier", () => {
   it("returns tier 2 at exactly the second threshold", () => {
     const result = calculateTier(16, thresholds);
     expect(result.tier).toBe(2);
-    expect(result.tierLabel).toBe("Silver");
+    expect(result.tierLabel).toBe("Bronze");
     expect(result.nextThreshold).toBe(128);
     expect(result.needed).toBe(112);
   });
@@ -46,7 +46,7 @@ describe("calculateTier", () => {
   it("returns tier 3 at exactly the third threshold", () => {
     const result = calculateTier(128, thresholds);
     expect(result.tier).toBe(3);
-    expect(result.tierLabel).toBe("Gold");
+    expect(result.tierLabel).toBe("Silver");
     expect(result.nextThreshold).toBe(1024);
     expect(result.needed).toBe(896);
   });
@@ -54,7 +54,7 @@ describe("calculateTier", () => {
   it("returns tier 4 (maxed) at the final threshold", () => {
     const result = calculateTier(1024, thresholds);
     expect(result.tier).toBe(4);
-    expect(result.tierLabel).toBe("Platinum");
+    expect(result.tierLabel).toBe("Gold");
     expect(result.isMaxed).toBe(true);
     expect(result.nextThreshold).toBe(null);
     expect(result.needed).toBe(0);
@@ -132,7 +132,7 @@ describe("buildShareableCardData", () => {
     expect(card.username).toBe("testuser");
     expect(card.earnedBadges).toHaveLength(1);
     expect(card.earnedBadges[0].key).toBe("pullShark");
-    expect(card.earnedBadges[0].tierLabel).toBe("Silver");
+    expect(card.earnedBadges[0].tierLabel).toBe("Bronze");
     expect(card.featuredBadge?.key).toBe("pullShark");
   });
 
@@ -152,5 +152,59 @@ describe("buildShareableCardData", () => {
     ];
     const card = buildShareableCardData("testuser", "", results);
     expect(card.focusBadge).toBeNull();
+  });
+});
+
+// Regression tests from a real profile: GitTrek showed Pull Shark "Gold" where GitHub showed
+// Silver (x3), and showed Pair Extraordinaire as "0 / locked" while GitHub had awarded Bronze.
+describe("tier names match GitHub's profile", () => {
+  const label = (key: keyof typeof BADGE_CONFIG, n: number) =>
+    calculateTier(n, BADGE_CONFIG[key].tiers).tierLabel;
+
+  it("Pull Shark: 2 = base, 16 = Bronze, 128 = Silver, 1024 = Gold (no Platinum)", () => {
+    expect(label("pullShark", 2)).toBe("Base");
+    expect(label("pullShark", 16)).toBe("Bronze");
+    expect(label("pullShark", 128)).toBe("Silver");
+    expect(label("pullShark", 1024)).toBe("Gold");
+  });
+
+  it("262 merged PRs is Silver (x3), which is what GitHub shows", () => {
+    const r = calculateTier(262, BADGE_CONFIG.pullShark.tiers);
+    expect(r.tier).toBe(3);
+    expect(r.tierLabel).toBe("Silver");
+    expect(r.nextThreshold).toBe(1024);
+  });
+
+  it("Starstruck: 15 stars earns nothing, 16 is the base badge", () => {
+    expect(calculateTier(15, BADGE_CONFIG.starstruck.tiers).tier).toBe(0);
+    expect(label("starstruck", 16)).toBe("Base");
+  });
+
+  it("Galaxy Brain needs 2 accepted answers for the base badge", () => {
+    expect(calculateTier(1, BADGE_CONFIG.galaxyBrain.tiers).tier).toBe(0);
+    expect(label("galaxyBrain", 2)).toBe("Base");
+    expect(label("galaxyBrain", 8)).toBe("Bronze");
+  });
+
+  it("the tier number equals the xN number on a GitHub profile", () => {
+    expect(calculateTier(16, BADGE_CONFIG.pullShark.tiers).tier).toBe(2);   // Bronze = x2
+    expect(calculateTier(128, BADGE_CONFIG.pullShark.tiers).tier).toBe(3);  // Silver = x3
+    expect(calculateTier(1024, BADGE_CONFIG.pullShark.tiers).tier).toBe(4); // Gold = x4
+  });
+});
+
+describe("badges GitTrek cannot verify", () => {
+  it("Pair Extraordinaire and Quickdraw are marked not trackable, so they never show as '0 / locked'", () => {
+    expect(BADGE_CONFIG.pairExtraordinaire.trackable).toBe("none");
+    expect(BADGE_CONFIG.quickdraw.trackable).toBe("none");
+  });
+
+  it("they are never picked as the focus badge", () => {
+    const results: BadgeResult[] = (["pairExtraordinaire", "quickdraw"] as const).map((key) => ({
+      key,
+      config: BADGE_CONFIG[key],
+      tierResult: calculateTier(0, BADGE_CONFIG[key].tiers),
+    }));
+    expect(findFocusBadge(results)).toBeNull();
   });
 });

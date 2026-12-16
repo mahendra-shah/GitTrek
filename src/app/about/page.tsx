@@ -79,7 +79,7 @@ export default function AboutPage() {
         name: "How many pull requests do I need to earn the Pull Shark badge on GitHub?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The Pull Shark badge on GitHub has four tiers based on merged public pull requests: Bronze at 2 merged PRs, Silver at 16 merged PRs, Gold at 128 merged PRs, and Platinum at 1,024 merged PRs. GitTrek tracks your current tier and shows exactly how many more PRs you need for the next level.",
+          text: "The Pull Shark badge on GitHub has four tiers based on merged public pull requests: the base badge at 2 merged PRs, Bronze at 16, Silver at 128, and Gold at 1,024 merged PRs. GitTrek tracks your current tier and shows exactly how many more PRs you need for the next level.",
         },
       },
       {
@@ -87,7 +87,7 @@ export default function AboutPage() {
         name: "What is the Galaxy Brain badge on GitHub?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The Galaxy Brain badge on GitHub is awarded for having answers accepted in GitHub Discussions. Tiers are: Bronze at 1 accepted answer, Silver at 8, Gold at 16, and Platinum at 32 accepted answers. You can earn it by finding unanswered questions in any public repository's Discussions tab and providing helpful answers.",
+          text: "The Galaxy Brain badge on GitHub is awarded for having answers accepted in GitHub Discussions. Tiers are: the base badge at 2 accepted answers, Bronze at 8, Silver at 16, and Gold at 32 accepted answers. You can earn it by finding unanswered questions in any public repository's Discussions tab and providing helpful answers.",
         },
       },
       {
@@ -282,8 +282,8 @@ export default function AboutPage() {
               How many pull requests do I need to earn the Pull Shark badge?
             </h3>
             <p style={{ color: "var(--gt-text-muted)", margin: 0 }}>
-              The Pull Shark badge has four tiers: <strong>Bronze at 2 merged PRs</strong>, Silver at 16,
-              Gold at 128, and Platinum at 1,024 merged public pull requests. GitTrek tracks your current
+              The Pull Shark badge has four tiers: <strong>the base badge at 2 merged PRs</strong>, Bronze at 16,
+              Silver at 128, and Gold at 1,024 merged public pull requests. GitTrek tracks your current
               count and shows exactly how many more you need for the next tier. Only public repository
               contributions count toward GitHub badges.
             </p>
@@ -294,8 +294,8 @@ export default function AboutPage() {
               What is the Galaxy Brain badge on GitHub?
             </h3>
             <p style={{ color: "var(--gt-text-muted)", margin: 0 }}>
-              Galaxy Brain is earned by having answers accepted in GitHub Discussions. Tiers: 1 / 8 / 16 / 32
-              accepted answers for Bronze through Platinum. GitTrek&apos;s &quot;Galaxy Brain Mission&quot; helps
+              Galaxy Brain is earned by having answers accepted in GitHub Discussions. Tiers: 2 / 8 / 16 / 32
+              accepted answers for the base badge, Bronze, Silver and Gold. GitTrek&apos;s &quot;Galaxy Brain Mission&quot; helps
               you find unanswered questions in active repositories — the fastest path to earning this badge.
             </p>
           </div>
