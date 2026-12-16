@@ -8,7 +8,7 @@ on:
 
 jobs:
   integration:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest is 26.04, which Playwright 1.59 does not support yet
 
     steps:
       - uses: actions/checkout@v4
