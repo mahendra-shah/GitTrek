@@ -1,4 +1,5 @@
 import { ImageResponse } from "@vercel/og";
+import { logoMarkSvg } from "@/lib/logo";
 import type { NextRequest } from "next/server";
 import { BADGE_CONFIG, TIER_LABELS, type BadgeKey } from "@/lib/github/badges";
 
@@ -232,7 +233,7 @@ export async function GET(req: NextRequest) {
                 fontWeight: 700,
               }}
             >
-              <span>🚀</span>
+              {logoMarkSvg(22)}
               <span>gittrek.vercel.app</span>
             </div>
           </div>

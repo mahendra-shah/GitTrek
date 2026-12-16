@@ -134,7 +134,7 @@ open-dev/
 │       ├── env.ts                       # Type-safe environment variable validation
 │       └── theme.css                    # 🎨 Single source of truth for all design tokens
 ├── public/
-│   └── favicon.svg                      # GitTrek mark (also src/app/icon.svg)
+│   └── banner.svg                       # README banner (uses the GitTrek mark)
 └── docs/
     ├── ARCHITECTURE.md                  # Component-level architecture deep dive
     └── SYSTEM_DESIGN.md                 # Data flow, API design, rate limiting strategy

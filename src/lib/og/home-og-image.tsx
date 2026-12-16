@@ -1,4 +1,11 @@
-/** Shared JSX for homepage OG / Twitter cards (Satori). */
+/** Shared JSX for homepage OG / Twitter cards (Satori). Night palette + the GitTrek mark. */
+import { logoMarkSvg } from "@/lib/logo";
+
+const CARDS = [
+  { repo: "acme/design-system", title: "Add keyboard shortcuts to the command palette", pill: "● Open · no PRs", rarity: "RARE", pillBg: "rgba(74,222,128,0.12)", pillBorder: "rgba(74,222,128,0.35)", pillColor: "#4ADE80" },
+  { repo: "orbit-labs/cli", title: "Support YAML config files", pill: "Contested · 2 rivals", rarity: "EPIC", pillBg: "rgba(251,113,133,0.12)", pillBorder: "rgba(251,113,133,0.35)", pillColor: "#FB7185" },
+  { repo: "northwind/api", title: "Fix flaky retry test on Windows", pill: "In progress · draft PR", rarity: "COMMON", pillBg: "rgba(251,191,36,0.12)", pillBorder: "rgba(251,191,36,0.35)", pillColor: "#FCD34D" },
+];
 
 export function HomeOgImage() {
   return (
@@ -7,7 +14,7 @@ export function HomeOgImage() {
         display: "flex",
         width: 1200,
         height: 630,
-        background: "#06080C",
+        background: "#0E0B1F",
         fontFamily: '"Inter", "Helvetica Neue", Arial, sans-serif',
         position: "relative",
       }}
@@ -15,12 +22,23 @@ export function HomeOgImage() {
       <div
         style={{
           position: "absolute",
-          left: -80,
-          top: -60,
-          width: 520,
-          height: 520,
+          right: -120,
+          top: -140,
+          width: 640,
+          height: 640,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(249,115,22,0.35) 0%, transparent 65%)",
+          background: "radial-gradient(circle, rgba(139,92,246,0.45) 0%, transparent 65%)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: -100,
+          bottom: -160,
+          width: 480,
+          height: 480,
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(253,224,71,0.18) 0%, transparent 65%)",
         }}
       />
 
@@ -35,17 +53,18 @@ export function HomeOgImage() {
           flexShrink: 0,
         }}
       >
-        <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 24 }}>
-          <span style={{ fontSize: 42, fontWeight: 800, color: "#ffffff", letterSpacing: "-0.03em" }}>
-            Git<span style={{ color: "#F97316" }}>Trek</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 28 }}>
+          {logoMarkSvg(60)}
+          <span style={{ fontSize: 44, fontWeight: 800, color: "#ffffff", letterSpacing: "-0.03em" }}>
+            Git<span style={{ color: "#FDE047" }}>Trek</span>
           </span>
         </div>
         <div
           style={{
-            fontSize: 38,
+            fontSize: 40,
             fontWeight: 800,
-            color: "#F6F8FA",
-            lineHeight: 1.15,
+            color: "#ECE9FF",
+            lineHeight: 1.12,
             letterSpacing: "-0.02em",
             marginBottom: 16,
           }}
@@ -56,24 +75,24 @@ export function HomeOgImage() {
           style={{
             fontSize: 22,
             fontWeight: 500,
-            color: "rgba(230,237,243,0.72)",
+            color: "rgba(184,178,224,0.9)",
             lineHeight: 1.45,
             maxWidth: 480,
           }}
         >
-          Find beginner-friendly issues with no active competing PRs — so you don&apos;t waste setup hours.
+          Turn open issues into quests, check each for rival PRs, and level up your real GitHub badges.
         </div>
         <div
           style={{
             marginTop: 28,
             fontSize: 15,
-            fontWeight: 600,
-            color: "rgba(249,115,22,0.95)",
-            letterSpacing: "0.06em",
+            fontWeight: 700,
+            color: "#FDE047",
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
           }}
         >
-          Smart filters · Badge tracking · Free, no setup
+          Quest board · Trophy room · Free & open source
         </div>
       </div>
 
@@ -88,26 +107,24 @@ export function HomeOgImage() {
           paddingLeft: 16,
         }}
       >
-        {[
-          { repo: "org/repo-name", title: "Fix login redirect loop", pill: "✅ Available", pillBg: "rgba(74,222,128,0.15)", pillBorder: "rgba(74,222,128,0.35)", pillColor: "#4ADE80" },
-          { repo: "lib/framework", title: "Add dark mode toggle", pill: "⚠️ Being Claimed", pillBg: "rgba(248,113,113,0.12)", pillBorder: "rgba(248,113,113,0.35)", pillColor: "#F87171" },
-          { repo: "app/dashboard", title: "Optimize bundle size", pill: "🔶 Work in Progress", pillBg: "rgba(251,191,36,0.12)", pillBorder: "rgba(251,191,36,0.35)", pillColor: "#FCD34D" },
-        ].map((card) => (
+        {CARDS.map((card) => (
           <div
             key={card.title}
             style={{
               display: "flex",
               flexDirection: "column",
               padding: "14px 18px",
-              borderRadius: 12,
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              borderRadius: 14,
+              background: "rgba(255,255,255,0.05)",
+              border: "1px solid rgba(255,255,255,0.1)",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1, minWidth: 0 }}>
-                <span style={{ fontSize: 12, color: "rgba(230,237,243,0.45)", fontWeight: 600 }}>{card.repo}</span>
-                <span style={{ fontSize: 17, fontWeight: 700, color: "#E6EDF3" }}>{card.title}</span>
+                <span style={{ fontSize: 12, color: "rgba(184,178,224,0.7)", fontWeight: 600 }}>
+                  {card.repo} · {card.rarity}
+                </span>
+                <span style={{ fontSize: 17, fontWeight: 700, color: "#ECE9FF" }}>{card.title}</span>
               </div>
               <span
                 style={{
