@@ -101,6 +101,25 @@ function QuestStatus({ s }: { s: PRStatus }) {
   return <span className="gt-status" title="Status currently unknown">Unknown</span>;
 }
 
+/**
+ * The repository's avatar (GitHub shows the owner's avatar as a repo's icon),
+ * layered over the rarity emoji, which stays visible if the image fails to load.
+ */
+function RepoAvatar({ owner }: { owner: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className="gt-gem-avatar"
+      src={`https://github.com/${encodeURIComponent(owner)}.png?size=96`}
+      alt=""
+      width={48}
+      height={48}
+      loading="lazy"
+      onError={(e) => { e.currentTarget.style.display = "none"; }}
+    />
+  );
+}
+
 export function IssueCard({ issue, isGuest, appliedLabels = [], animationDelay = 0 }: { issue: IssueItem; isGuest?: boolean; appliedLabels?: string[]; animationDelay?: number }) {
   const hasRepoData = issue.repository.stars > 0 || issue.repository.forks > 0;
   const isDiscussion = !!issue.isDiscussion;
@@ -144,11 +163,13 @@ export function IssueCard({ issue, isGuest, appliedLabels = [], animationDelay =
           aria-label={rarity === "unknown" ? "Rarity hidden" : `${RARITY_LABEL[rarity]} quest`}
         >
           <span aria-hidden="true">{RARITY_ICON[rarity]}</span>
+          <RepoAvatar owner={issue.owner} />
           {rarity !== "unknown" && <small aria-hidden="true">{RARITY_LABEL[rarity].toUpperCase()}</small>}
         </span>
       ) : (
         <span className="gt-gem gt-gem--discussion" title="Discussion quest">
           <span aria-hidden="true">💬</span>
+          <RepoAvatar owner={issue.owner} />
           <small>Q&amp;A</small>
         </span>
       )}
@@ -156,8 +177,6 @@ export function IssueCard({ issue, isGuest, appliedLabels = [], animationDelay =
       <div style={{ minWidth: 0 }}>
         <div className="gt-issue-repo-row">
           <a href={issue.repository.htmlUrl} target="_blank" rel="noreferrer" className="gt-issue-repo" title={issue.repository.fullName}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`https://github.com/${issue.owner}.png?size=40`} alt="" loading="lazy" width={18} height={18} />
             <span className="gt-issue-repo-name">{issue.repository.fullName}</span>
           </a>
           {issue.viewer?.engaged && (

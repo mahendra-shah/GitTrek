@@ -1576,6 +1576,15 @@ a {
   background: var(--gt-card);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--rc) 55%, transparent);
 }
+.gt-gem-avatar {
+  position: absolute;
+  inset: 5px;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  border-radius: 11px;
+  object-fit: cover;
+  background: var(--gt-surface);
+}
 .gt-gem--sm { width: 40px; height: 40px; border-radius: 11px; font-size: 19px; }
 .gt-gem--unknown { --rc: var(--gt-r-unknown); font-size: 20px; color: var(--gt-r-unknown); opacity: 0.75; }
 .gt-gem--common  { --rc: var(--gt-r-common); }
@@ -1614,6 +1623,7 @@ a {
   .gt-quest { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 14px; align-items: start; }
   .gt-quest .gt-gem { width: 44px; height: 44px; border-radius: 12px; font-size: 21px; }
   .gt-quest .gt-gem small { display: none; }
+  .gt-quest .gt-gem-avatar { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 9px; }
   .gt-quest-reward { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; min-width: 0; padding-top: 10px; border-top: 1px dashed var(--gt-border); }
   .gt-quest-reward .gt-quest-badge { margin-right: auto; margin-left: 10px; }
 }
