@@ -77,33 +77,50 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "GitTrek",
-  applicationCategory: "DeveloperApplication",
-  applicationSubCategory: "Open Source Contribution Tool",
-  operatingSystem: "Web",
-  url: "https://gittrek.vercel.app",
-  description: CANONICAL_DESCRIPTION + " GitTrek detects competing pull requests on GitHub issues in real-time via the GraphQL API. Tracks GitHub achievement badge progress (Pull Shark, Galaxy Brain, Starstruck, YOLO, Public Sponsor).",
-  featureList: [
-    "Real-time PR competition detection on GitHub issues",
-    "GitHub achievement badge progress tracking (Pull Shark, Galaxy Brain, Starstruck, YOLO, Public Sponsor)",
-    "Advanced repository quality filters (stars, forks, maintainer activity, contributing guidelines)",
-    "1-click Quick Missions for badge-hunting (Pull Shark, Galaxy Brain, Pair Extraordinaire)",
-    "Public badge profile pages — look up any GitHub username",
-    "GitHub Discussions search for Galaxy Brain badge",
-    "Guest mode with no sign-in required for basic search",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://gittrek.vercel.app/#website",
+      name: "GitTrek",
+      url: "https://gittrek.vercel.app",
+      description: CANONICAL_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": "https://gittrek.vercel.app/#app" },
+    },
+    {
+      "@id": "https://gittrek.vercel.app/#app",
+      "@type": "SoftwareApplication",
+      name: "GitTrek",
+      applicationCategory: "DeveloperApplication",
+      applicationSubCategory: "Open Source Contribution Tool",
+      operatingSystem: "Web",
+      url: "https://gittrek.vercel.app",
+      description: CANONICAL_DESCRIPTION + " GitTrek detects competing pull requests on GitHub issues in real-time via the GraphQL API. Tracks progress toward the GitHub achievements Pull Shark, Galaxy Brain, Starstruck, YOLO and Public Sponsor.",
+      featureList: [
+        "Real-time PR competition detection on GitHub issues",
+        "GitHub achievement badge progress tracking (Pull Shark, Galaxy Brain, Starstruck, YOLO, Public Sponsor)",
+        "Advanced repository quality filters (stars, forks, maintainer activity, contributing guidelines)",
+        "1-click Quick Missions that pre-filter issues for badge-hunting (Pull Shark, Galaxy Brain)",
+        "Public badge profile pages — look up any GitHub username",
+        "GitHub Discussions search for Galaxy Brain badge",
+        "Guest mode with no sign-in required for basic search",
+      ],
+      screenshot: OG_HOME_IMAGE,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      isAccessibleForFree: true,
+      license: "https://opensource.org/licenses/MIT",
+      sameAs: ["https://github.com/mahendra-shah/GitTrek"],
+      creator: {
+        "@type": "Person",
+        name: "Mahendra Shah",
+        url: "https://github.com/mahendra-shah"
+      }
+    },
   ],
-  screenshot: OG_HOME_IMAGE,
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-  creator: {
-    "@type": "Person",
-    name: "Mahendra Shah",
-    url: "https://github.com/mahendra-shah"
-  }
 };
 
 export default function RootLayout({

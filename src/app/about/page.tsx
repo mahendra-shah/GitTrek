@@ -55,7 +55,7 @@ export default function AboutPage() {
         name: "What GitHub badges can GitTrek track?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "GitTrek tracks Pull Shark (merged PRs), Starstruck (stars on your best repo), Galaxy Brain (accepted discussion answers), YOLO (PRs merged without review), Public Sponsor (active GitHub sponsorships), and Quickdraw. Each badge shows your current tier, progress percentage, and how many more contributions you need to reach the next level.",
+          text: "GitTrek tracks Pull Shark (merged PRs), Starstruck (stars on your best repo), Galaxy Brain (accepted discussion answers), YOLO (PRs merged without review) and Public Sponsor (active GitHub sponsorships). Quickdraw and Pair Extraordinaire cannot be read from GitHub's public API, so GitTrek marks them as not trackable instead of guessing. Each trackable badge shows your current tier, progress percentage, and how many more contributions you need to reach the next level.",
         },
       },
       {
@@ -201,10 +201,10 @@ export default function AboutPage() {
         <ul style={{ color: "var(--gt-text-muted)", paddingLeft: 20, marginTop: 12, lineHeight: 2 }}>
           <li><strong>Pull Shark</strong> — Merged public pull requests. Tiers: 2 / 16 / 128 / 1,024</li>
           <li><strong>Starstruck</strong> — Stars on your highest-starred repo. Tiers: 16 / 128 / 512 / 4,096</li>
-          <li><strong>Galaxy Brain</strong> — Accepted answers in GitHub Discussions. Tiers: 1 / 8 / 16 / 32</li>
+          <li><strong>Galaxy Brain</strong> — Accepted answers in GitHub Discussions. Tiers: 2 / 8 / 16 / 32</li>
           <li><strong>YOLO</strong> — Pull requests merged without a review event.</li>
           <li><strong>Public Sponsor</strong> — Active GitHub Sponsorships you are sending.</li>
-          <li><strong>Quickdraw</strong> — Cannot be tracked via the API (noted honestly in the UI).</li>
+          <li><strong>Quickdraw</strong> and <strong>Pair Extraordinaire</strong> — Not trackable: GitHub does not expose them through its public API (noted honestly in the UI).</li>
         </ul>
       </section>
 
