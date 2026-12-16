@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getToken } from "@/lib/auth/adapter";
-import { env } from "@/lib/env";
+import { getBotToken } from "@/lib/github/token-pool";
 import { fetchUnifiedBadgeData } from "@/lib/github/fetch-unified-badges";
 import { createRateLimiter, getClientIp } from "@/lib/rate-limit";
 
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 const Schema = z.object({ username: z.string().min(1).max(100) });
 
 async function resolveToken(): Promise<string | null> {
-  return (await getToken()) ?? env.GITHUB_BOT_TOKEN ?? null;
+  return (await getToken()) ?? getBotToken();
 }
 
 export async function GET(req: NextRequest) {
@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
   }
   if (!token) {
     return NextResponse.json(
-      { error: "Authentication required. Please sign in or configure GITHUB_BOT_TOKEN." },
+      { error: "Sign in with GitHub to look up badges." },
       { status: 401 }
     );
   }

@@ -1,36 +1,37 @@
 <svg width="1000" height="420" viewBox="0 0 1000 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1000" height="420" fill="#0D1117"/>
-  <!-- bg rings -->
-  <circle cx="820" cy="160" r="280" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.08"/>
-  <circle cx="820" cy="160" r="190" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.13"/>
+  <title>GitTrek: don't get sniped on GitHub issues</title>
+  <rect width="1000" height="420" fill="#0E0B1F"/>
+  <!-- background rings -->
+  <circle cx="820" cy="160" r="280" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.16"/>
+  <circle cx="820" cy="160" r="190" fill="none" stroke="#A78BFA" stroke-width="1" stroke-opacity="0.22"/>
   <!-- left accent bar -->
-  <rect x="0" y="0" width="4" height="420" fill="#F97316" opacity="0.6"/>
-  <!-- icon -->
-  <rect x="56" y="120" width="120" height="120" rx="26" fill="#161B22"/>
-  <line x1="116" y1="220" x2="116" y2="196" stroke="rgba(249,115,22,0.5)" stroke-width="6" stroke-linecap="round"/>
-  <path d="M116 183 Q92 165 74 138" stroke="rgba(249,115,22,0.5)" stroke-width="6" stroke-linecap="round" fill="none"/>
-  <path d="M116 183 Q140 165 158 138" stroke="rgba(249,115,22,0.5)" stroke-width="6" stroke-linecap="round" fill="none"/>
-  <circle cx="116" cy="225" r="9" fill="#F97316"/>
-  <circle cx="116" cy="183" r="14" fill="#F97316"/>
-  <circle cx="74" cy="138" r="10" fill="#F97316"/>
-  <circle cx="158" cy="138" r="10" fill="#F97316"/>
-  <circle cx="116" cy="183" r="26" fill="none" stroke="#F97316" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="4 5"/>
+  <rect x="0" y="0" width="4" height="420" fill="#FDE047" opacity="0.7"/>
+  <!-- mark (same shapes as src/lib/logo.tsx) -->
+  <g transform="translate(56 112) scale(3.75)">
+    <rect y="3" width="32" height="32" rx="8" fill="#B45309"/>
+    <rect width="32" height="32" rx="8" fill="#FBBF24"/>
+    <rect x="3" y="2" width="26" height="9" rx="5" fill="#FFFFFF" opacity=".28"/>
+    <path d="M9 9 16 16M23 9 16 16M16 16v8" stroke="#3B1D00" stroke-width="2.6" stroke-linecap="square" fill="none"/>
+    <rect x="6" y="6" width="6" height="6" fill="#3B1D00"/>
+    <rect x="20" y="6" width="6" height="6" fill="#3B1D00"/>
+    <rect x="13" y="21" width="6" height="6" fill="#3B1D00"/>
+    <rect x="13.2" y="13.2" width="5.6" height="5.6" fill="#FFF7D6" stroke="#3B1D00" stroke-width="1.6" transform="rotate(45 16 16)"/>
+  </g>
   <!-- wordmark -->
-  <text x="200" y="198" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="72" font-weight="700" fill="#FFFFFF">Git</text>
-  <text x="330" y="198" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="72" font-weight="400" fill="#F97316">Trek</text>
+  <text x="200" y="198" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="72" font-weight="800" fill="#FFFFFF" letter-spacing="-2">Git<tspan fill="#FDE047">Trek</tspan></text>
   <!-- tagline -->
-  <text x="201" y="236" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="400" fill="rgba(255,255,255,0.35)" letter-spacing="2">FIND ISSUES · TRACK BADGES · CONTRIBUTE</text>
+  <text x="201" y="236" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#B8B2E0" fill-opacity="0.7" letter-spacing="2">QUEST BOARD · TROPHY ROOM · CONTRIBUTE</text>
   <!-- divider -->
-  <line x1="200" y1="258" x2="620" y2="258" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <line x1="200" y1="258" x2="620" y2="258" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
   <!-- subtitle hook -->
-  <text x="200" y="296" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="500" fill="rgba(255,255,255,0.65)">Checks for competing PRs before you waste 2 hours</text>
+  <text x="200" y="296" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="500" fill="#ECE9FF" fill-opacity="0.8">Checks for competing PRs before you waste 2 hours</text>
   <!-- pills -->
-  <rect x="200" y="320" width="130" height="36" rx="8" fill="rgba(249,115,22,0.13)" stroke="rgba(249,115,22,0.32)" stroke-width="1"/>
-  <text x="265" y="343" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#F97316" text-anchor="middle">Open Source</text>
-  <rect x="342" y="320" width="130" height="36" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-  <text x="407" y="343" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="rgba(255,255,255,0.42)" text-anchor="middle">Free Forever</text>
-  <rect x="484" y="320" width="130" height="36" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-  <text x="549" y="343" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="rgba(255,255,255,0.42)" text-anchor="middle">GraphQL API</text>
+  <rect x="200" y="320" width="130" height="36" rx="8" fill="#FDE047" fill-opacity="0.12" stroke="#FDE047" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="265" y="343" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#FDE047" text-anchor="middle">Open Source</text>
+  <rect x="342" y="320" width="130" height="36" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="407" y="343" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="500" fill="#B8B2E0" fill-opacity="0.85" text-anchor="middle">Free Forever</text>
+  <rect x="484" y="320" width="130" height="36" rx="8" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="549" y="343" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="500" fill="#B8B2E0" fill-opacity="0.85" text-anchor="middle">GraphQL API</text>
   <!-- url -->
-  <text x="200" y="393" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-size="13" fill="rgba(255,255,255,0.18)">gittrek.vercel.app</text>
+  <text x="200" y="393" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#B8B2E0" fill-opacity="0.45">gittrek.vercel.app</text>
 </svg>

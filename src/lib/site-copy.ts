@@ -19,3 +19,6 @@ export const SITE_FOOTER_BLURB =
 
 export const SITE_HEADER_CONTEXT =
   "GitTrek is real-time PR competition detection for GitHub issues — before you write code. Smart filters, badge missions, free browsing.";
+
+/** GitHub Sponsors page. Sponsoring publicly also earns the sponsor the "Public Sponsor" achievement. */
+export const SPONSOR_URL = "https://github.com/sponsors/mahendra-shah";

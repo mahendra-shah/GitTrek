@@ -7,6 +7,7 @@ import {
   TIER_LABELS,
 } from "@/lib/github/badges";
 import { rarityLabel } from "@/lib/github/badge-rarity";
+import { logoMarkSvg } from "@/lib/logo";
 
 type Props = {
   data: ShareableCardData;
@@ -167,12 +168,16 @@ export function ShareableBadgeCard({ data, cardRef }: Props) {
         </div>
         <div
           style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
             fontSize: 18,
             fontWeight: 800,
             letterSpacing: 1,
-            color: "rgba(249,115,22,0.95)",
+            color: "rgba(253,224,71,0.95)",
           }}
         >
+          {logoMarkSvg(20)}
           gittrek.vercel.app
         </div>
       </div>
@@ -460,12 +465,16 @@ export function ShareableBadgeCard({ data, cardRef }: Props) {
         />
         <div
           style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
             fontSize: 18,
             fontWeight: 700,
-            color: "rgba(249,115,22,0.95)",
+            color: "rgba(253,224,71,0.95)",
             letterSpacing: 0.5,
           }}
         >
+          {logoMarkSvg(20)}
           gittrek.vercel.app
         </div>
       </div>

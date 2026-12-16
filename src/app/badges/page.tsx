@@ -9,6 +9,9 @@ import {
   TIER_LABELS,
 } from "@/lib/github/badges";
 import { getSiteOrigin } from "@/lib/site-url";
+import { GitHubIcon } from "@/components/icons";
+import { Award, Heart } from "lucide-react";
+import { SPONSOR_URL } from "@/lib/site-copy";
 
 export const dynamic = "force-dynamic";
 
@@ -111,115 +114,63 @@ export default async function BadgesPage({ searchParams }: PageProps) {
   const signedInUser = await getSignedInUser();
 
   const targetUsername = params.user ?? signedInUser ?? null;
-  const isOwnProfile = targetUsername === signedInUser;
+  // GitHub logins are case-insensitive; a guest with no target is never "own profile".
+  const isOwnProfile = !!signedInUser && !!targetUsername && targetUsername.toLowerCase() === signedInUser.toLowerCase();
+
+  const title = isOwnProfile
+    ? "Your Trophy room"
+    : targetUsername ? `${targetUsername}'s Trophy room` : "Trophy room";
 
   return (
-    <>
-      <main
-      style={{
-        maxWidth: 820,
-        margin: "0 auto",
-        padding: "32px 16px 64px",
-        display: "flex",
-        flexDirection: "column",
-        gap: 28,
-      }}
-    >
-      <div>
-        <h1
-          style={{
-            fontSize: 26,
-            fontWeight: 800,
-            color: "var(--gt-text)",
-            margin: "0 0 6px",
-          }}
-        >
-          {isOwnProfile ? "Your GitHub Badges" : targetUsername ? `${targetUsername}'s Badges` : "GitHub Badge Tracker"}
-        </h1>
-        <p style={{ fontSize: 14, color: "var(--gt-text-muted)", margin: 0 }}>
-          Live progress toward GitHub achievements — calculated from public data.
-        </p>
+    <main id="main-content" className="gt-page">
+      <div className="gt-page-narrow">
+        <header>
+          <span className="gt-kicker">GITHUB ACHIEVEMENTS · LEVELS · XP</span>
+          <h1 className="gt-page-title">{title}</h1>
+          <p className="gt-page-sub">
+            Your real GitHub achievements as medals, plus a level calculated from your public activity. See exactly
+            how many more merged PRs, stars or accepted answers you need for the next tier.
+          </p>
+        </header>
+
+        <UserLookup initialUsername={targetUsername ?? ""} signedInUser={signedInUser} />
+
+        {!targetUsername && (
+          <div className="gt-state-card">
+            <span className="gt-empty-icon" aria-hidden="true"><Award size={20} /></span>
+            <h2>Open your Trophy room</h2>
+            <p>Sign in to see your level, XP and badge progress, or enter any GitHub username above to look up a public profile.</p>
+            <a href="/api/auth/login" className="gt-btn gt-btn--primary">
+              <GitHubIcon size={14} /> Sign in with GitHub
+            </a>
+          </div>
+        )}
+
+        {targetUsername && <BadgeDashboard username={targetUsername} isOwnProfile={isOwnProfile} />}
+
+        <aside className="gt-panel gt-sponsor-card" aria-label="Support GitTrek">
+          <span className="gt-sponsor-card-icon" aria-hidden="true"><Heart size={18} /></span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <strong>Want the Public Sponsor badge?</strong>
+            <span>Sponsor GitTrek on GitHub. It keeps the tool free and earns you the achievement on your profile.</span>
+          </div>
+          <a href={SPONSOR_URL} target="_blank" rel="noopener noreferrer" className="gt-sponsor-btn" style={{ marginTop: 0 }}>
+            <Heart size={14} aria-hidden="true" /> Sponsor
+          </a>
+        </aside>
+
+        {!signedInUser && targetUsername && (
+          <div className="gt-sticky-cta">
+            <div>
+              <strong>What level are you?</strong>
+              <span>Sign in to open your own Trophy room.</span>
+            </div>
+            <a href="/api/auth/login" className="gt-btn gt-btn--primary">
+              <GitHubIcon size={14} /> Check my level
+            </a>
+          </div>
+        )}
       </div>
-
-      <UserLookup
-        initialUsername={targetUsername ?? ""}
-        signedInUser={signedInUser}
-      />
-
-      {!targetUsername && (
-        <div
-          style={{
-            background: "var(--gt-card)",
-            border: "1px solid var(--gt-border)",
-            borderRadius: 14,
-            padding: "40px 24px",
-            textAlign: "center",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 16,
-          }}
-        >
-          <span style={{ fontSize: 48 }}>🏅</span>
-          <div>
-            <div style={{ fontSize: 18, fontWeight: 700, color: "var(--gt-text)", marginBottom: 8 }}>
-              Track your GitHub badges
-            </div>
-            <p style={{ fontSize: 14, color: "var(--gt-text-muted)", margin: 0, maxWidth: 380 }}>
-              Sign in to see your personalized badge progress, or enter any GitHub username above to look up a public profile.
-            </p>
-          </div>
-          <a
-            href="/api/auth/login"
-            style={{
-              display: "inline-block",
-              background: "#24292F",
-              color: "#fff",
-              borderRadius: 9,
-              padding: "11px 24px",
-              fontWeight: 700,
-              fontSize: 14,
-              textDecoration: "none",
-            }}
-          >
-            Sign in with GitHub
-          </a>
-        </div>
-      )}
-
-      {targetUsername && (
-        <BadgeDashboard username={targetUsername} isOwnProfile={isOwnProfile} />
-      )}
-
-      {!isOwnProfile && targetUsername && (
-        <div style={{
-          position: "sticky", bottom: 20, zIndex: 100,
-          background: "var(--gt-card)", border: "1px solid var(--gt-border-strong)",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.4)", borderRadius: 16,
-          padding: "20px 24px", display: "flex", justifyContent: "space-between", alignItems: "center",
-          gap: 20, marginTop: 40
-        }}>
-          <div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: "var(--gt-text)", marginBottom: 4 }}>
-              What badges do YOU have?
-            </div>
-            <div style={{ fontSize: 14, color: "var(--gt-text-muted)" }}>
-              Sign in to track your own GitHub achievements.
-            </div>
-          </div>
-          <a
-            href="/api/auth/login"
-            style={{
-              display: "inline-block", background: "var(--gt-primary)", color: "#fff",
-              padding: "10px 20px", borderRadius: 8, fontWeight: 600, fontSize: 14, textDecoration: "none",
-              whiteSpace: "nowrap"
-            }}
-          >
-            Check My Badges →
-          </a>
-        </div>
-      )}
     </main>
-    </>
   );
 }

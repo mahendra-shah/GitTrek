@@ -58,24 +58,24 @@ describe('IssueCard Component', () => {
     expect(screen.getByText('Sign in to see repo stats')).toBeInTheDocument();
   });
 
-  it('renders PR badges correctly based on status', () => {
+  it('renders quest status from the PR check', () => {
     const { unmount } = render(<IssueCard issue={mockIssue} />);
-    expect(screen.getByText('✅ Available')).toBeInTheDocument();
+    expect(screen.getByText('● Open · no PRs')).toBeInTheDocument();
     unmount();
 
     const openPrIssue = { ...mockIssue, prStatus: { ...mockIssue.prStatus, status: 'open_pr' as const } };
     const { unmount: unmountOpen } = render(<IssueCard issue={openPrIssue} />);
-    expect(screen.getByText('⚠️ Being Claimed')).toBeInTheDocument();
+    expect(screen.getByText('Contested · 1 rival')).toBeInTheDocument();
     unmountOpen();
 
     const draftPrIssue = { ...mockIssue, prStatus: { ...mockIssue.prStatus, status: 'draft_pr' as const } };
     const { unmount: unmountDraft } = render(<IssueCard issue={draftPrIssue} />);
-    expect(screen.getByText('🔶 Work in Progress')).toBeInTheDocument();
+    expect(screen.getByText('In progress · draft PR')).toBeInTheDocument();
     unmountDraft();
 
     const linkedBranchIssue = { ...mockIssue, prStatus: { ...mockIssue.prStatus, status: 'linked_branch' as const } };
     render(<IssueCard issue={linkedBranchIssue} />);
-    expect(screen.getByText('🔀 Branch Started')).toBeInTheDocument();
+    expect(screen.getByText('In progress · branch')).toBeInTheDocument();
   });
 
   it('renders labels and applies active styling based on appliedLabels', () => {
@@ -97,10 +97,10 @@ describe('IssueCard Component', () => {
     expect(screen.getByText('2 / 4')).toBeInTheDocument();
   });
 
-  it('shows discussion affordance instead of PR badge', () => {
+  it('shows discussion affordance instead of PR status', () => {
     render(<IssueCard issue={{ ...mockIssue, isDiscussion: true }} />);
     expect(screen.getByText(/Answer it/)).toBeInTheDocument();
-    expect(screen.queryByText('✅ Available')).not.toBeInTheDocument();
+    expect(screen.queryByText('● Open · no PRs')).not.toBeInTheDocument();
   });
 
   it('shows viewer engagement when viewer summary is present', () => {
@@ -112,7 +112,7 @@ describe('IssueCard Component', () => {
         }}
       />
     );
-    expect(screen.getByText('👋 You engaged')).toBeInTheDocument();
+    expect(screen.getByText(/You engaged/)).toBeInTheDocument();
   });
 
   it('shows repo activity chip when repo was pushed recently', () => {
@@ -127,5 +127,33 @@ describe('IssueCard Component', () => {
     };
     render(<IssueCard issue={guestPr} isGuest />);
     expect(screen.getByText('🔒 Sign in to unlock')).toBeInTheDocument();
+  });
+
+  it('shows rarity from repo stars and the XP reward', () => {
+    render(<IssueCard issue={mockIssue} />);
+    expect(screen.getByText('RARE')).toBeInTheDocument();
+    expect(screen.getByText('+100 XP')).toBeInTheDocument();
+    expect(screen.getByText(/Pull Shark \+1/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Take quest/ })).toHaveAttribute('href', mockIssue.htmlUrl);
+  });
+
+  it('hides rarity quietly when repo stats are missing', () => {
+    render(<IssueCard issue={{ ...mockIssue, repository: { ...mockIssue.repository, stars: 0, forks: 0 } }} isGuest />);
+    expect(screen.getByLabelText('Rarity hidden')).toBeInTheDocument();
+    expect(screen.queryByText(/COMMON|RARE|EPIC|LEGENDARY/)).not.toBeInTheDocument();
+  });
+
+  it('counts rivals and switches the action on contested quests', () => {
+    const contested = { ...mockIssue, prStatus: { ...mockIssue.prStatus, status: 'open_pr' as const, openPrCount: 2 } };
+    render(<IssueCard issue={contested} />);
+    expect(screen.getByText('Contested · 2 rivals')).toBeInTheDocument();
+    expect(screen.getByText('already being fixed')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /View PRs/ })).toBeInTheDocument();
+  });
+
+  it('gives discussions the Galaxy Brain reward', () => {
+    render(<IssueCard issue={{ ...mockIssue, isDiscussion: true }} />);
+    expect(screen.getByText('+60 XP')).toBeInTheDocument();
+    expect(screen.getByText(/Galaxy Brain \+1/)).toBeInTheDocument();
   });
 });

@@ -9,7 +9,7 @@
  * because we control those outcomes.
  *
  * SELECTORS: Use data-testid="search-submit-btn" for the submit button.
- * The button label changes dynamically ("Search issues" / "Search discussions")
+ * The button label changes dynamically ("Search quests" / "Search discussions" / "Apply changes")
  * so text-based selectors cause flaky timeouts.
  */
 import { test, expect, type Request } from "@playwright/test";
@@ -240,7 +240,7 @@ test.describe("Search UI Rendering", () => {
   test("displays search results with title and repo name", async ({ page }) => {
     await expect(page.locator("text=Fix styling bug in header")).toBeVisible({ timeout: 10000 });
     await expect(page.locator("text=mock/repo")).toBeVisible();
-    await expect(page.locator("text=1,500 issues found")).toBeVisible();
+    await expect(page.locator("text=1,500 quests found")).toBeVisible();
   });
 
   test("shows pagination controls for large result sets", async ({ page }) => {

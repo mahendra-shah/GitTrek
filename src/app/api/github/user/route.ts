@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getToken } from "@/lib/auth/adapter";
+import { getBotToken } from "@/lib/github/token-pool";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "username is required" }, { status: 400 });
   }
 
-  const token = (await getToken()) || process.env.GITHUB_BOT_TOKEN;
+  const token = (await getToken()) || getBotToken();
   
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",

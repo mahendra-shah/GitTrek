@@ -21,7 +21,7 @@ type Particle = {
   life: number;
 };
 
-const DEFAULT_COLORS = ["#F97316", "#FFD700", "#FFFFFF", "#FB923C", "#FFC857"];
+const DEFAULT_COLORS = ["#FDE047", "#A78BFA", "#22D3EE", "#F472B6", "#FFFFFF"];
 
 export function Confetti({
   colors = DEFAULT_COLORS,

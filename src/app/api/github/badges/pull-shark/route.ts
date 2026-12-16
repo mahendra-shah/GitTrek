@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getToken } from "@/lib/auth/adapter";
-import { env } from "@/lib/env";
+import { getBotToken } from "@/lib/github/token-pool";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +25,7 @@ async function resolveToken(): Promise<string | null> {
   const userToken = await getToken();
   if (userToken) return userToken;
   // Fallback: use the bot token for public lookups
-  return env.GITHUB_BOT_TOKEN ?? null;
+  return getBotToken();
 }
 
 export async function GET(req: NextRequest) {
@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
 
   if (!token) {
     return NextResponse.json(
-      { error: "Authentication required. Please sign in or configure GITHUB_BOT_TOKEN." },
+      { error: "Sign in with GitHub to look up badges." },
       { status: 401 }
     );
   }

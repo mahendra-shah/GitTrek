@@ -126,7 +126,7 @@ export default function AboutPage() {
   };
 
   return (
-    <main style={{ maxWidth: 800, margin: "0 auto", padding: "40px 24px", lineHeight: 1.6 }}>
+    <main id="main-content" style={{ width: "100%", maxWidth: 800, margin: "0 auto", padding: "40px 24px", lineHeight: 1.6 }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -143,7 +143,7 @@ export default function AboutPage() {
         <span style={{
           display: "inline-flex", alignItems: "center", gap: 6,
           padding: "3px 10px", borderRadius: 20,
-          background: "rgba(249,115,22,0.08)", border: "1px solid rgba(249,115,22,0.2)",
+          background: "var(--gt-primary-glow)", border: "1px solid var(--gt-primary-ring)",
           color: "var(--gt-primary)", fontWeight: 600, fontSize: 12,
         }}>
           ● Actively maintained

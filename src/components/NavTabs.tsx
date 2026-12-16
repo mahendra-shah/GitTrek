@@ -2,56 +2,43 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SPONSOR_URL } from "@/lib/site-copy";
 
-const TABS = [
-  { href: "/", label: "Find Issues", match: (p: string) => p === "/" },
-  { href: "/badges", label: "My Badges", match: (p: string) => p.startsWith("/badges") },
+export const NAV_TABS = [
+  { href: "/", label: "Quest board", short: "Quests", icon: "⚔️", match: (p: string) => p === "/" },
+  { href: "/badges", label: "Trophy room", short: "Trophies", icon: "🏆", match: (p: string) => p.startsWith("/badges") },
+  { href: "/guide", label: "Guide", short: "Guide", icon: "📜", match: (p: string) => p.startsWith("/guide") },
 ] as const;
 
 export function NavTabs() {
   const pathname = usePathname();
-
   return (
-    <nav aria-label="Main navigation" style={{ display: "flex", alignItems: "center", gap: 2 }}>
-      {TABS.map(({ href, label, match }) => {
-        const isActive = match(pathname);
-        return (
-          <Link
-            key={href}
-            href={href}
-            aria-current={isActive ? "page" : undefined}
-            className="gt-nav-link"
-            style={{
-              position: "relative",
-              padding: "6px 14px",
-              borderRadius: 8,
-              fontSize: 13,
-              fontWeight: isActive ? 700 : 500,
-              color: isActive ? "var(--gt-primary)" : "var(--gt-header-nav-inactive)",
-              textDecoration: "none",
-              whiteSpace: "nowrap",
-              transition: "color 0.15s, background 0.15s",
-              background: isActive ? "rgba(249,115,22,0.08)" : "transparent",
-            }}
-          >
-            {label}
-            {isActive && (
-              <span
-                style={{
-                  position: "absolute",
-                  bottom: 0,
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                  width: 16,
-                  height: 2,
-                  borderRadius: 2,
-                  background: "var(--gt-primary)",
-                }}
-              />
-            )}
-          </Link>
-        );
-      })}
+    <nav aria-label="Main navigation" className="gt-nav">
+      {NAV_TABS.map(({ href, label, icon, match }) => (
+        <Link key={href} href={href} aria-current={match(pathname) ? "page" : undefined} className="gt-nav-link">
+          <span className="gt-ico" aria-hidden="true">{icon}</span>
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/** Bottom navigation on phones (the header nav is hidden there). */
+export function TabBar() {
+  const pathname = usePathname();
+  return (
+    <nav aria-label="Main navigation" className="gt-tabbar">
+      {NAV_TABS.map(({ href, short, icon, match }) => (
+        <Link key={href} href={href} aria-current={match(pathname) ? "page" : undefined}>
+          <span aria-hidden="true">{icon}</span>
+          <span>{short}</span>
+        </Link>
+      ))}
+      <a href={SPONSOR_URL} target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">💖</span>
+        <span>Sponsor</span>
+      </a>
     </nav>
   );
 }

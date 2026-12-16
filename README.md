@@ -3,7 +3,7 @@
 # GitTrek
 ### Don't get sniped on GitHub issues.
 
-**→ [Live app: gittrek.vercel.app](https://gittrek.vercel.app)**
+**→ [Live app: gittrek.vercel.app](https://gittrek.vercel.app)** · [♥ Sponsor](https://github.com/sponsors/mahendra-shah)
 
 **Before you write a line of code, see which issues already have competing PRs.** Real-time PR competition detection — the gap GitHub search and static “good first issue” lists don’t fill. Smart filters, badge missions, and GraphQL timeline scans so you don’t waste deep focus on already-claimed work.
 
@@ -28,7 +28,7 @@ Free browsing without signup. GitHub OAuth for full filters and badge tracking.
 | 🛡️ **Rate Limit Aware** | Real-time progress bar shows API quota consumption; warns on partial results |
 | 🦴 **Skeleton Loading** | Animated skeletons replace empty states during fetch, eliminating layout shift |
 | 🎨 **Design Token System** | Entire UI driven by CSS variables in a single `theme.css` file |
-| 🌗 **Dark / Light Mode** | Follows OS preference automatically via `prefers-color-scheme` |
+| 🌗 **Night / Parchment themes** | Follows your OS by default; switch manually from the header (choice is saved on your device) |
 
 ---
 
@@ -43,7 +43,7 @@ API Layer     GitHub GraphQL v4 API         Authenticated via OAuth token in coo
 Auth          Custom OAuth 2.0 flow         HttpOnly session cookie, no JWT
 Validation    Zod v4                        Schema-validated at API route boundary
 UI Libraries  Lucide React, RC Slider       Icons + dual-handle range sliders
-Fonts         Space Grotesk + Geist Mono    Google Fonts, loaded via Next.js
+Fonts         Geist Sans + Geist Mono       Self-hosted via the geist package
 ```
 
 ---
@@ -134,8 +134,7 @@ open-dev/
 │       ├── env.ts                       # Type-safe environment variable validation
 │       └── theme.css                    # 🎨 Single source of truth for all design tokens
 ├── public/
-│   ├── logo-light.svg                   # Brand logo (used in both modes)
-│   └── favicon.ico
+│   └── banner.svg                       # README banner (uses the GitTrek mark)
 └── docs/
     ├── ARCHITECTURE.md                  # Component-level architecture deep dive
     └── SYSTEM_DESIGN.md                 # Data flow, API design, rate limiting strategy
@@ -187,6 +186,12 @@ Contributions are welcome! This project was built to help developers like you fi
 4. Open a pull request with a clear description
 
 Please check [ARCHITECTURE.md](docs/ARCHITECTURE.md) before making structural changes.
+
+---
+
+## Support
+
+GitTrek is free and open source. If it saves you time, you can [sponsor it on GitHub](https://github.com/sponsors/mahendra-shah). Sponsorships cover API and hosting costs, and sponsoring publicly also earns you GitHub's Public Sponsor achievement.
 
 ---
 

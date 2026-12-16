@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { Silkscreen } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 
 import Providers from "./providers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { TabBar } from "@/components/NavTabs";
+import { THEME_INIT_SCRIPT } from "@/hooks/useTheme";
 import { CANONICAL_DESCRIPTION } from "@/lib/site-copy";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-});
+/** Pixel accent font for the Quest theme: labels, numbers and badges only, never body text. */
+const pixel = Silkscreen({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-pixel", display: "swap" });
 
 const SITE_URL = "https://gittrek.vercel.app";
 /** Root-level OG image — not under /api/ so social crawlers are not blocked by robots.txt */
@@ -65,16 +66,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  icons: {
-    icon: "/favicon.svg",
-    apple: "/favicon.svg",
-  },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0b1f" },
+    { media: "(prefers-color-scheme: light)", color: "#efe4c8" },
   ],
 };
 
@@ -117,9 +114,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${GeistMono.variable} h-full antialiased`}
+      suppressHydrationWarning /* the inline script below sets data-theme before React hydrates */
+      className={`${GeistSans.variable} ${GeistMono.variable} ${pixel.variable} h-full antialiased`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <meta name="google-site-verification" content="UsFU4pMFOO7PxsFZxlG1tiQTrix-YSckr7yhcRwzvEM" />
         <script
           type="application/ld+json"
@@ -129,23 +128,11 @@ export default function RootLayout({
       <body className="min-h-full">
         <a href="#main-content" className="gt-skip-link">Skip to main content</a>
         <Providers>
-          <div style={{ minHeight: "100vh", background: "var(--gt-bg)", display: "flex", flexDirection: "column", position: "relative" }}>
-            <div style={{
-              position: "absolute",
-              top: 0,
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: "100%",
-              maxWidth: "1000px",
-              height: "500px",
-              background: "radial-gradient(ellipse at top, rgba(249, 115, 22, 0.12) 0%, rgba(249, 115, 22, 0) 70%)",
-              pointerEvents: "none",
-              zIndex: 0,
-            }} />
-
+          <div className="gt-app">
             <Header />
             {children}
             <Footer />
+            <TabBar />
           </div>
         </Providers>
         <Analytics />
