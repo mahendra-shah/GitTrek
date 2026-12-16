@@ -143,7 +143,7 @@ export default function AboutPage() {
         <span style={{
           display: "inline-flex", alignItems: "center", gap: 6,
           padding: "3px 10px", borderRadius: 20,
-          background: "rgba(249,115,22,0.08)", border: "1px solid rgba(249,115,22,0.2)",
+          background: "var(--gt-primary-glow)", border: "1px solid var(--gt-primary-ring)",
           color: "var(--gt-primary)", fontWeight: 600, fontSize: 12,
         }}>
           ● Actively maintained

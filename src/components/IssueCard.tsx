@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/purity */
 import { Star, GitFork, MessageSquare, Clock, CheckSquare } from "lucide-react";
 import { formatViewerReasons, type ViewerSummary } from "@/lib/viewer-summary";
+import { rarityForRepo, questReward, RARITY_ICON, RARITY_LABEL } from "@/lib/quest";
 
 export type PRStatus = {
   status: "safe" | "open_pr" | "draft_pr" | "linked_branch" | "checking" | "error" | "guest";
@@ -57,52 +58,44 @@ function ago(iso: string) {
   return `${Math.floor(d / 365)}y ago`;
 }
 
-/** Maps a PR status to the colour of the card's left rail. */
-function railTone(issue: IssueItem): string {
-  if (issue.isDiscussion) return "info";
-  switch (issue.prStatus.status) {
-    case "safe": return "safe";
-    case "open_pr": return "danger";
-    case "draft_pr":
-    case "linked_branch": return "warn";
-    default: return "";
-  }
-}
-
 function plural(n: number, word: string) {
   return `${n} ${word}${n === 1 ? "" : "s"}`;
 }
 
-function PRBadge({ s }: { s: PRStatus }) {
+/** Quest status pill, from GitTrek's PR-collision check. */
+function QuestStatus({ s }: { s: PRStatus }) {
   if (s.status === "guest") return (
     <a
       href="/api/auth/login"
       className="gt-guest-lock"
-      title="Sign in with GitHub to see if this issue is already being claimed"
+      title="Sign in with GitHub to see if someone is already working on this quest"
     >
-      <span className="gt-status gt-status--safe" aria-hidden="true">✅ Available</span>
+      <span className="gt-status gt-status--safe" aria-hidden="true">● Open</span>
       <span className="gt-guest-lock-text">🔒 Sign in to unlock</span>
     </a>
   );
-  if (s.status === "checking") return <span className="gt-status gt-status--pulse">Checking…</span>;
+  if (s.status === "checking") return <span className="gt-status gt-status--pulse">Scouting…</span>;
   if (s.status === "safe") return (
-    <span className="gt-status gt-status--safe" title="No one has opened a pull request for this issue yet. It's yours to claim.">
-      ✅ Available
+    <span className="gt-status gt-status--safe" title="No one has opened a pull request for this issue yet. It's yours to take.">
+      ● Open · no PRs
     </span>
   );
-  if (s.status === "open_pr") return (
-    <span className="gt-status gt-status--danger" title={`${plural(s.openPrCount || 1, "open pull request")} already reference this issue. You'd be competing.`}>
-      ⚠️ Being Claimed
-    </span>
-  );
+  if (s.status === "open_pr") {
+    const rivals = Math.max(1, s.openPrCount);
+    return (
+      <span className="gt-status gt-status--danger" title={`${plural(rivals, "open pull request")} already reference this issue. You'd be competing.`}>
+        Contested · {plural(rivals, "rival")}
+      </span>
+    );
+  }
   if (s.status === "draft_pr") return (
     <span className="gt-status gt-status--warn" title="Someone has a draft pull request. They may not finish it, but proceed with caution.">
-      🔶 Work in Progress
+      In progress · draft PR
     </span>
   );
   if (s.status === "linked_branch") return (
     <span className="gt-status gt-status--warn" title="A developer has created a branch for this issue but hasn't opened a PR yet.">
-      🔀 Branch Started
+      In progress · branch
     </span>
   );
   return <span className="gt-status" title="Status currently unknown">Unknown</span>;
@@ -111,11 +104,14 @@ function PRBadge({ s }: { s: PRStatus }) {
 export function IssueCard({ issue, isGuest, appliedLabels = [], animationDelay = 0 }: { issue: IssueItem; isGuest?: boolean; appliedLabels?: string[]; animationDelay?: number }) {
   const hasRepoData = issue.repository.stars > 0 || issue.repository.forks > 0;
   const isDiscussion = !!issue.isDiscussion;
+  const contested = !isDiscussion && issue.prStatus.status === "open_pr";
+  const rarity = isDiscussion ? null : rarityForRepo(issue.repository.stars, hasRepoData);
+  const reward = questReward(isDiscussion);
 
   const repoAgeDays = issue.repository.pushedAt
     ? Math.floor((Date.now() - new Date(issue.repository.pushedAt).getTime()) / 86400000)
     : 999;
-  // Unicorn Opportunity = zero comments + recently active repo
+  // Unicorn = zero comments in a repo pushed to within the last two weeks
   const isUnicorn = issue.comments === 0 && repoAgeDays <= 14;
 
   const repoLastActiveText = repoAgeDays === 0
@@ -135,14 +131,28 @@ export function IssueCard({ issue, isGuest, appliedLabels = [], animationDelay =
   };
   const shownLabels = issue.labels.slice(0, MAX_LABELS);
   const hiddenLabels = issue.labels.length - shownLabels.length;
-  const tone = railTone(issue);
 
   return (
     <article
-      className={`gt-issue${tone ? ` gt-issue--${tone}` : ""}`}
+      className={`gt-issue gt-quest${contested ? " gt-quest--contested" : ""}`}
       style={{ animationDelay: `${animationDelay}s` }}
     >
-      <div className="gt-issue-top">
+      {rarity ? (
+        <span
+          className={`gt-gem gt-gem--${rarity}`}
+          title={rarity === "unknown" ? "Rarity unknown: sign in to load repo stats" : `${RARITY_LABEL[rarity]} quest: ${fmt(issue.repository.stars)} stars`}
+        >
+          <span aria-hidden="true">{RARITY_ICON[rarity]}</span>
+          <small>{RARITY_LABEL[rarity].toUpperCase()}</small>
+        </span>
+      ) : (
+        <span className="gt-gem gt-gem--discussion" title="Discussion quest">
+          <span aria-hidden="true">💬</span>
+          <small>Q&amp;A</small>
+        </span>
+      )}
+
+      <div style={{ minWidth: 0 }}>
         <div className="gt-issue-repo-row">
           <a href={issue.repository.htmlUrl} target="_blank" rel="noreferrer" className="gt-issue-repo" title={issue.repository.fullName}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -151,7 +161,7 @@ export function IssueCard({ issue, isGuest, appliedLabels = [], animationDelay =
           </a>
           {issue.viewer?.engaged && (
             <span className="gt-chip gt-chip--info gt-chip--tiny" title={`You're involved: ${viewerHint}`}>
-              👋 You engaged
+              <span className="gt-ico" aria-hidden="true">👋</span>You engaged
             </span>
           )}
           {repoLastActiveText && (
@@ -164,36 +174,25 @@ export function IssueCard({ issue, isGuest, appliedLabels = [], animationDelay =
           )}
         </div>
 
-        <div className="gt-issue-status">
-          {isDiscussion
-            ? <span className="gt-status gt-status--info">🧠 Answer it</span>
-            : <PRBadge s={issue.prStatus} />}
-        </div>
-      </div>
-
-      <h3 className="gt-issue-title">
-        {(isDiscussion || isUnicorn) && (
-          <span className="gt-issue-flags">
-            {isDiscussion && <span className="gt-chip gt-chip--info gt-chip--tiny">💬 Discussion</span>}
-            {isUnicorn && (
+        <h3 className="gt-issue-title">
+          {isUnicorn && (
+            <span className="gt-issue-flags">
               <span
                 className="gt-chip gt-chip--accent gt-chip--tiny"
                 title={isDiscussion
                   ? "Unicorn: zero replies in an active repo. Be the first to answer."
                   : "Unicorn: zero comments in a repo pushed to in the last 2 weeks. Grab it fast."}
               >
-                🦄 Unicorn
+                <span className="gt-ico" aria-hidden="true">🦄</span>Unicorn
               </span>
-            )}
-          </span>
-        )}
-        <a href={issue.htmlUrl} target="_blank" rel="noreferrer" data-testid="issue-card-title">
-          {issue.title}
-        </a>
-        <span className="gt-issue-number gt-mono">#{issue.number}</span>
-      </h3>
+            </span>
+          )}
+          <a href={issue.htmlUrl} target="_blank" rel="noreferrer" data-testid="issue-card-title">
+            {issue.title}
+          </a>
+          <span className="gt-issue-number gt-mono">#{issue.number}</span>
+        </h3>
 
-      {shownLabels.length > 0 && (
         <div className="gt-issue-labels">
           {shownLabels.map(label => (
             <span key={label} className={`gt-chip${highlight(label) ? " gt-chip--accent" : ""}`} title={label}>
@@ -203,44 +202,63 @@ export function IssueCard({ issue, isGuest, appliedLabels = [], animationDelay =
           {hiddenLabels > 0 && (
             <span className="gt-chip" title={issue.labels.slice(MAX_LABELS).join(", ")}>+{hiddenLabels}</span>
           )}
+          {isDiscussion
+            ? <span className="gt-status gt-status--info">Unanswered Q&amp;A</span>
+            : <QuestStatus s={issue.prStatus} />}
         </div>
-      )}
 
-      <div className="gt-issue-meta gt-mono">
-        {issue.repository.language && (
-          <span title="Repository's primary language">
-            <i className="gt-lang-dot" style={{ background: issue.repository.language.color ?? "var(--gt-text-subtle)" }} aria-hidden="true" />
-            {issue.repository.language.name}
-          </span>
-        )}
-        {hasRepoData ? (
-          <>
-            <span title="Repository stars">
-              <Star size={13} fill="var(--gt-star)" color="var(--gt-star)" />
-              {fmt(issue.repository.stars)}
+        <div className="gt-issue-meta gt-mono">
+          {issue.repository.language && (
+            <span title="Repository's primary language">
+              <i className="gt-lang-dot" style={{ background: issue.repository.language.color ?? "var(--gt-text-subtle)" }} aria-hidden="true" />
+              {issue.repository.language.name}
             </span>
-            <span title="Repository forks">
-              <GitFork size={13} />
-              {fmt(issue.repository.forks)}
-            </span>
-          </>
-        ) : isGuest ? (
-          <span>Sign in to see repo stats</span>
-        ) : null}
-        <span title={plural(issue.comments, "comment")}>
-          <MessageSquare size={13} />
-          {issue.comments}
-        </span>
-        <span title={`Opened ${new Date(issue.createdAt).toLocaleString()}`}>
-          <Clock size={13} />
-          {ago(issue.createdAt)}
-        </span>
-        {issue.tasks && issue.tasks.total > 0 && (
-          <span className="gt-tasks" title="Markdown task list completion">
-            <CheckSquare size={12} style={{ color: "var(--gt-safe-text)" }} />
-            {issue.tasks.completed} / {issue.tasks.total}
+          )}
+          {hasRepoData ? (
+            <>
+              <span title="Repository stars">
+                <Star size={13} fill="var(--gt-star)" color="var(--gt-star)" />
+                {fmt(issue.repository.stars)}
+              </span>
+              <span title="Repository forks">
+                <GitFork size={13} />
+                {fmt(issue.repository.forks)}
+              </span>
+            </>
+          ) : isGuest ? (
+            <span>Sign in to see repo stats</span>
+          ) : null}
+          <span title={plural(issue.comments, "comment")}>
+            <MessageSquare size={13} />
+            {issue.comments}
           </span>
-        )}
+          <span title={`Opened ${new Date(issue.createdAt).toLocaleString()}`}>
+            <Clock size={13} />
+            {ago(issue.createdAt)}
+          </span>
+          {issue.tasks && issue.tasks.total > 0 && (
+            <span className="gt-tasks" title="Markdown task list completion">
+              <CheckSquare size={12} style={{ color: "var(--gt-safe-text)" }} />
+              {issue.tasks.completed} / {issue.tasks.total}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="gt-quest-reward">
+        <span className="gt-quest-xp" title={`XP for ${isDiscussion ? "an accepted answer" : "a merged pull request"}`}>+{reward.xp} XP</span>
+        <span className="gt-quest-badge">
+          {contested ? "already being fixed" : <><span className="gt-ico" aria-hidden="true">{reward.emoji}</span>{reward.badge} +1</>}
+        </span>
+        <a
+          href={issue.htmlUrl}
+          target="_blank"
+          rel="noreferrer"
+          className={`gt-btn gt-btn--sm ${contested ? "gt-btn--secondary" : "gt-btn--primary"}`}
+          title={isDiscussion ? "Open the discussion on GitHub" : "Open the issue on GitHub and comment to claim it"}
+        >
+          {isDiscussion ? "Answer it ↗" : contested ? "View PRs ↗" : "Take quest ↗"}
+        </a>
       </div>
     </article>
   );

@@ -118,21 +118,18 @@ export default async function BadgesPage({ searchParams }: PageProps) {
   const isOwnProfile = !!signedInUser && !!targetUsername && targetUsername.toLowerCase() === signedInUser.toLowerCase();
 
   const title = isOwnProfile
-    ? "Your GitHub badges"
-    : targetUsername ? `${targetUsername}'s GitHub badges` : "GitHub badge tracker";
+    ? "Your Trophy room"
+    : targetUsername ? `${targetUsername}'s Trophy room` : "Trophy room";
 
   return (
     <main id="main-content" className="gt-page">
       <div className="gt-page-narrow">
         <header>
-          <span className="gt-eyebrow">
-            <Award size={13} aria-hidden="true" style={{ color: "var(--gt-primary-text)" }} />
-            Pull Shark · Starstruck · Galaxy Brain · YOLO
-          </span>
+          <span className="gt-kicker">GITHUB ACHIEVEMENTS · LEVELS · XP</span>
           <h1 className="gt-page-title">{title}</h1>
           <p className="gt-page-sub">
-            Live progress toward GitHub achievements, calculated from public activity. See exactly how many
-            more merged PRs, stars or accepted answers you need for the next tier.
+            Your real GitHub achievements as medals, plus a level calculated from your public activity. See exactly
+            how many more merged PRs, stars or accepted answers you need for the next tier.
           </p>
         </header>
 
@@ -141,8 +138,8 @@ export default async function BadgesPage({ searchParams }: PageProps) {
         {!targetUsername && (
           <div className="gt-state-card">
             <span className="gt-empty-icon" aria-hidden="true"><Award size={20} /></span>
-            <h2>Track your GitHub badges</h2>
-            <p>Sign in to see your own badge progress, or enter any GitHub username above to look up a public profile.</p>
+            <h2>Open your Trophy room</h2>
+            <p>Sign in to see your level, XP and badge progress, or enter any GitHub username above to look up a public profile.</p>
             <a href="/api/auth/login" className="gt-btn gt-btn--primary">
               <GitHubIcon size={14} /> Sign in with GitHub
             </a>
@@ -165,11 +162,11 @@ export default async function BadgesPage({ searchParams }: PageProps) {
         {!signedInUser && targetUsername && (
           <div className="gt-sticky-cta">
             <div>
-              <strong>Which badges do you have?</strong>
-              <span>Sign in to track your own GitHub achievements.</span>
+              <strong>What level are you?</strong>
+              <span>Sign in to open your own Trophy room.</span>
             </div>
             <a href="/api/auth/login" className="gt-btn gt-btn--primary">
-              <GitHubIcon size={14} /> Check my badges
+              <GitHubIcon size={14} /> Check my level
             </a>
           </div>
         )}

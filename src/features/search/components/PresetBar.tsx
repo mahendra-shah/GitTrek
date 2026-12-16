@@ -1,11 +1,10 @@
 "use client";
 
-import { Flame, Sparkles, Star, MessagesSquare } from "lucide-react";
 import { useSearch } from "../context/SearchContext";
 import { useFilterActions } from "../hooks/useFilterActions";
 import { PRESETS, sameSearch } from "../types";
 
-const ICONS = { starter: Sparkles, fresh: Flame, big: Star, answer: MessagesSquare } as const;
+const ICONS: Record<string, string> = { starter: "⚔️", fresh: "🔥", big: "🏰", answer: "🧠" };
 
 /** One-click starting points; the active one is highlighted when the applied search matches it. */
 export function PresetBar() {
@@ -13,9 +12,8 @@ export function PresetBar() {
   const { apply } = useFilterActions();
 
   return (
-    <div className="gt-presets" role="group" aria-label="Quick searches">
+    <div className="gt-presets" role="group" aria-label="Quest boards">
       {PRESETS.map(p => {
-        const Icon = ICONS[p.id as keyof typeof ICONS] ?? Sparkles;
         const active = !hideLinkedPRs && sameSearch(applied, p.draft);
         return (
           <button
@@ -29,7 +27,7 @@ export function PresetBar() {
               apply({ ...p.draft, text: "" }, false);
             }}
           >
-            <Icon size={14} aria-hidden="true" />
+            <span className="gt-ico" aria-hidden="true">{ICONS[p.id] ?? "⚔️"}</span>
             {p.label}
           </button>
         );

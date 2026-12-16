@@ -1,13 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { Silkscreen } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 
 import Providers from "./providers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { TabBar } from "@/components/NavTabs";
 import { CANONICAL_DESCRIPTION } from "@/lib/site-copy";
 import "./globals.css";
+
+/** Pixel accent font for the Quest theme: labels, numbers and badges only, never body text. */
+const pixel = Silkscreen({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-pixel", display: "swap" });
 
 const SITE_URL = "https://gittrek.vercel.app";
 /** Root-level OG image — not under /api/ so social crawlers are not blocked by robots.txt */
@@ -68,8 +73,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0b1f" },
+    { media: "(prefers-color-scheme: light)", color: "#efe4c8" },
   ],
 };
 
@@ -112,7 +117,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${pixel.variable} h-full antialiased`}
     >
       <head>
         <meta name="google-site-verification" content="UsFU4pMFOO7PxsFZxlG1tiQTrix-YSckr7yhcRwzvEM" />
@@ -128,6 +133,7 @@ export default function RootLayout({
             <Header />
             {children}
             <Footer />
+            <TabBar />
           </div>
         </Providers>
         <Analytics />

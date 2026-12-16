@@ -2,66 +2,80 @@
    GitTrek Design Tokens — Single Source of Truth
    ==================================================== */
 
-/* Colors stay hex/rgba on purpose: html2canvas (badge share cards) cannot parse oklch/color-mix. */
+/* Quest theme. Night = dark (default). Parchment = light (prefers-color-scheme: light).
+   Contrast ratios are against --gt-card unless noted. */
 :root {
   color-scheme: light;
 
-  /* Header height (sticky offset for content below) */
-  --gt-header-h: 57px;
-  --gt-radius:    12px;
-  --gt-radius-sm: 8px;
+  --gt-header-h: 61px;
+  --gt-tabbar-h: 0px;            /* set by the mobile tab bar media query */
+  --gt-radius:    14px;
+  --gt-radius-sm: 10px;
 
-  /* Brand — same in both modes */
-  --gt-primary:      #F97316;
-  --gt-primary-dark: #EA580C;
-  --gt-primary-glow: rgba(249, 115, 22, 0.10);
-  --gt-primary-ring: rgba(249, 115, 22, 0.28);
+  /* ── PARCHMENT (light) ── */
+  --gt-bg:            #efe4c8;
+  --gt-card:          #fbf5e4;
+  --gt-card-hover:    #f5ecd3;
+  --gt-surface:       #f1e6c9;
+  --gt-sidebar:       #f8f0db;
+  --gt-text:          #2a1d10;   /* 14.8:1 */
+  --gt-text-muted:    #5a4630;   /* 8.4:1 */
+  --gt-text-subtle:   #77634a;   /* 5.2:1 */
+  --gt-border:        #dccaa0;
+  --gt-border-strong: #c9b27f;
+  --gt-grid-line:     rgba(90, 70, 48, 0.07);
+  --gt-shadow:        0 1px 0 rgba(90, 70, 48, 0.08), 0 2px 6px -2px rgba(90, 70, 48, 0.18);
+  --gt-shadow-hover:  0 1px 0 rgba(90, 70, 48, 0.08), 0 14px 28px -14px rgba(90, 70, 48, 0.45);
+  --gt-shadow-pop:    0 18px 40px -12px rgba(60, 40, 20, 0.35), 0 2px 6px rgba(60, 40, 20, 0.12);
 
-  /* ── LIGHT MODE ── */
-  --gt-bg:            #FAFAFA;
-  --gt-card:          #FFFFFF;
-  --gt-card-hover:    #F4F4F5;
-  --gt-surface:       #F4F4F5;   /* inset areas: segmented controls, code, chips */
-  --gt-sidebar:       #FFFFFF;
-  --gt-text:          #09090B;
-  --gt-text-muted:    #52525B;   /* 7.7:1 on white */
-  --gt-text-subtle:   #71717A;   /* 4.8:1 on white */
-  --gt-primary-text:  #C2410C;   /* 5.1:1 on white */
-  --gt-border:        #E4E4E7;
-  --gt-border-strong: #D4D4D8;
-  --gt-grid-line:     rgba(9, 9, 11, 0.045);
-  --gt-shadow:        0 1px 2px rgba(9, 9, 11, 0.04);
-  --gt-shadow-hover:  0 1px 2px rgba(9, 9, 11, 0.04), 0 8px 24px -8px rgba(9, 9, 11, 0.12);
-  --gt-shadow-pop:    0 12px 32px -8px rgba(9, 9, 11, 0.18), 0 2px 6px rgba(9, 9, 11, 0.06);
+  /* Primary = violet (actions). Reward = gold. */
+  --gt-primary:       #6d28d9;
+  --gt-primary-dark:  #5b21b6;
+  --gt-primary-deep:  #3b0f7a;   /* 3D button underside */
+  --gt-primary-text:  #5b21b6;   /* 8.6:1 */
+  --gt-primary-glow:  rgba(109, 40, 217, 0.10);
+  --gt-primary-ring:  rgba(109, 40, 217, 0.32);
+  --gt-gold:          #f5b915;   /* fills only */
+  --gt-gold-deep:     #9a5b07;
+  --gt-gold-text:     #8a4b05;   /* 6.6:1 */
+  --gt-gold-glow:     rgba(245, 185, 21, 0.22);
+  --gt-xp:            linear-gradient(90deg, #0e7490, #6d28d9, #be185d);
+  --gt-px-font:       var(--font-pixel), ui-monospace, monospace;
 
-  --gt-header-bg:           rgba(250, 250, 250, 0.80);
-  --gt-header-border:       #E4E4E7;
-  --gt-header-text:         #09090B;
+  --gt-header-bg:           rgba(239, 228, 200, 0.85);
+  --gt-header-border:       #dccaa0;
+  --gt-header-text:         #2a1d10;
   --gt-header-nav-active:   var(--gt-text);
-  --gt-header-nav-inactive: #52525B;
-  --gt-header-rl-bg:        #FFFFFF;
-  --gt-header-rl-border:    #E4E4E7;
-  --gt-header-rl-text:      #52525B;
+  --gt-header-nav-inactive: #5a4630;
+  --gt-header-rl-bg:        #fbf5e4;
+  --gt-header-rl-border:    #dccaa0;
+  --gt-header-rl-text:      #5a4630;
 
-  --gt-input-bg:      #FFFFFF;
-  --gt-input-text:    #09090B;
-  --gt-input-border:  #D4D4D8;
+  --gt-input-bg:      #fffaf0;
+  --gt-input-text:    #2a1d10;
+  --gt-input-border:  #c9b27f;
 
-  /* Status — light mode */
-  --gt-safe-bg:      rgba(22, 163, 74, 0.08);
-  --gt-safe-text:    #15803D;
-  --gt-safe-border:  rgba(22, 163, 74, 0.24);
-  --gt-warn-bg:      rgba(217, 119, 6, 0.08);
-  --gt-warn-text:    #B45309;
-  --gt-warn-border:  rgba(217, 119, 6, 0.26);
-  --gt-danger-bg:    rgba(220, 38, 38, 0.07);
-  --gt-danger-text:  #B91C1C;
-  --gt-danger-border:rgba(220, 38, 38, 0.24);
-  --gt-info-bg:      rgba(79, 70, 229, 0.07);
-  --gt-info-text:    #4338CA;
-  --gt-info-border:  rgba(79, 70, 229, 0.22);
+  --gt-safe-bg:      rgba(22, 101, 52, 0.09);
+  --gt-safe-text:    #166534;   /* 6.7:1 */
+  --gt-safe-border:  rgba(22, 101, 52, 0.30);
+  --gt-warn-bg:      rgba(146, 64, 14, 0.09);
+  --gt-warn-text:    #92400e;   /* 6.6:1 */
+  --gt-warn-border:  rgba(146, 64, 14, 0.30);
+  --gt-danger-bg:    rgba(159, 18, 57, 0.08);
+  --gt-danger-text:  #9f1239;   /* 7.2:1 */
+  --gt-danger-border:rgba(159, 18, 57, 0.28);
+  --gt-info-bg:      rgba(14, 116, 144, 0.09);
+  --gt-info-text:    #155e75;   /* 6.9:1 */
+  --gt-info-border:  rgba(14, 116, 144, 0.30);
 
-  --gt-star:         #E3A008;
+  /* Rarity (text colours meet 4.5:1 on cards) */
+  --gt-r-unknown: #77634a;
+  --gt-r-common:  #475569;
+  --gt-r-rare:    #0369a1;
+  --gt-r-epic:    #7e22ce;
+  --gt-r-legend:  #854d0e;
+
+  --gt-star:         #b7791f;
 
   /* Modal surface — intentionally dark regardless of color scheme */
   --gt-modal-bg:          #0d1117;
@@ -81,49 +95,66 @@
   :root {
     color-scheme: dark;
 
-    /* ── DARK MODE ── */
-    --gt-bg:            #09090B;
-    --gt-card:          #111113;
-    --gt-card-hover:    #18181B;
-    --gt-surface:       #18181B;
-    --gt-sidebar:       #0C0C0E;
-    --gt-text:          #EDEDEF;
-    --gt-text-muted:    #A1A1AA;   /* 7.6:1 on card */
-    --gt-text-subtle:   #8B8B94;   /* 5.4:1 on card */
-    --gt-primary-text:  #FB923C;   /* 7.9:1 on card */
-    --gt-border:        #222226;
-    --gt-border-strong: #2E2E33;
-    --gt-grid-line:     rgba(255, 255, 255, 0.04);
-    --gt-shadow:        0 1px 2px rgba(0, 0, 0, 0.4);
-    --gt-shadow-hover:  0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -10px rgba(0, 0, 0, 0.7);
-    --gt-shadow-pop:    0 16px 40px -8px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    /* ── NIGHT (dark) ── */
+    --gt-bg:            #0e0b1f;
+    --gt-card:          #17132c;
+    --gt-card-hover:    #1e1938;
+    --gt-surface:       #1b1734;
+    --gt-sidebar:       #130f27;
+    --gt-text:          #ece9ff;   /* 15.6:1 */
+    --gt-text-muted:    #b8b2e0;   /* 9.4:1 */
+    --gt-text-subtle:   #8f8ab8;   /* 5.4:1 */
+    --gt-border:        #2a2448;
+    --gt-border-strong: #3b3463;
+    --gt-grid-line:     rgba(255, 255, 255, 0.035);
+    --gt-shadow:        0 1px 2px rgba(0, 0, 0, 0.45);
+    --gt-shadow-hover:  0 1px 2px rgba(0, 0, 0, 0.45), 0 18px 40px -20px rgba(124, 58, 237, 0.75);
+    --gt-shadow-pop:    0 20px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
 
-    --gt-header-bg:           rgba(9, 9, 11, 0.72);
-    --gt-header-border:       #1C1C20;
-    --gt-header-text:         #EDEDEF;
-    --gt-header-nav-inactive: #A1A1AA;
-    --gt-header-rl-bg:        #111113;
-    --gt-header-rl-border:    #222226;
-    --gt-header-rl-text:      #A1A1AA;
+    --gt-primary:       #7c3aed;
+    --gt-primary-dark:  #6d28d9;
+    --gt-primary-deep:  #4c1d95;
+    --gt-primary-text:  #c4b5fd;   /* 9.0:1 */
+    --gt-primary-glow:  rgba(139, 92, 246, 0.16);
+    --gt-primary-ring:  rgba(167, 139, 250, 0.45);
+    --gt-gold:          #fde047;
+    --gt-gold-deep:     #b45309;
+    --gt-gold-text:     #fde047;   /* 13.1:1 */
+    --gt-gold-glow:     rgba(253, 224, 71, 0.35);
+    --gt-xp:            linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6);
 
-    --gt-input-bg:      #111113;
-    --gt-input-text:    #EDEDEF;
-    --gt-input-border:  #2E2E33;
+    --gt-header-bg:           rgba(14, 11, 31, 0.78);
+    --gt-header-border:       #241f40;
+    --gt-header-text:         #ece9ff;
+    --gt-header-nav-inactive: #b8b2e0;
+    --gt-header-rl-bg:        #17132c;
+    --gt-header-rl-border:    #2a2448;
+    --gt-header-rl-text:      #b8b2e0;
 
-    --gt-safe-bg:      rgba(74, 222, 128, 0.09);
-    --gt-safe-text:    #4ADE80;
-    --gt-safe-border:  rgba(74, 222, 128, 0.24);
-    --gt-warn-bg:      rgba(251, 191, 36, 0.09);
-    --gt-warn-text:    #FCD34D;
-    --gt-warn-border:  rgba(251, 191, 36, 0.24);
-    --gt-danger-bg:    rgba(248, 113, 113, 0.09);
-    --gt-danger-text:  #F87171;
-    --gt-danger-border:rgba(248, 113, 113, 0.26);
-    --gt-info-bg:      rgba(129, 140, 248, 0.10);
-    --gt-info-text:    #A5B4FC;
-    --gt-info-border:  rgba(129, 140, 248, 0.26);
+    --gt-input-bg:      #120e26;
+    --gt-input-text:    #ece9ff;
+    --gt-input-border:  #3b3463;
 
-    --gt-star:         #FBBF24;
+    --gt-safe-bg:      rgba(74, 222, 128, 0.10);
+    --gt-safe-text:    #4ade80;
+    --gt-safe-border:  rgba(74, 222, 128, 0.32);
+    --gt-warn-bg:      rgba(251, 191, 36, 0.10);
+    --gt-warn-text:    #fcd34d;
+    --gt-warn-border:  rgba(251, 191, 36, 0.32);
+    --gt-danger-bg:    rgba(251, 113, 133, 0.10);
+    --gt-danger-text:  #fb7185;
+    --gt-danger-border:rgba(251, 113, 133, 0.32);
+    --gt-info-bg:      rgba(34, 211, 238, 0.10);
+    --gt-info-text:    #67e8f9;
+    --gt-info-border:  rgba(34, 211, 238, 0.32);
+
+    --gt-r-unknown: #8f8ab8;
+    --gt-r-common:  #94a3b8;
+    --gt-r-rare:    #38bdf8;
+    --gt-r-epic:    #c084fc;
+    --gt-r-legend:  #fde047;
+
+    --gt-star:         #fbbf24;
   }
 }
 
@@ -139,11 +170,6 @@
   100% { background-position: 200% center; }
 }
 
-@keyframes gt-unicorn-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.4); }
-  50% { box-shadow: 0 0 0 4px rgba(249,115,22,0); }
-}
-
 @keyframes gt-spin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
@@ -152,30 +178,6 @@
 @keyframes gt-shimmer-ring {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
-}
-
-/* Rotating conic halo behind earned badge icons (BadgeCard) */
-.gt-badge-shimmer-ring {
-  position: absolute;
-  inset: -5px;
-  border-radius: 14px;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0%,
-    var(--highlight-bar, #888) 25%,
-    transparent 45%,
-    var(--highlight-bar, #888) 70%,
-    transparent 100%
-  );
-  animation: gt-shimmer-ring 4.5s linear infinite;
-  opacity: 0.75;
-  z-index: 0;
-  pointer-events: none;
-}
-
-@keyframes gt-modal-in {
-  from { opacity: 0; transform: scale(0.95) translateY(12px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 /* ── Achievement Drop sequence (ShareBadgeModal) ── */
@@ -210,11 +212,6 @@
   50%      { transform: translateY(-6px); }
 }
 
-@keyframes gt-glow-pulse {
-  0%, 100% { opacity: 0.6; }
-  50%       { opacity: 1; }
-}
-
 @keyframes gt-fade-in {
   from { opacity: 0; transform: translateY(-4px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -225,26 +222,10 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes gt-badge-enter {
-  from { opacity: 0; transform: translateY(20px) scale(0.96); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @keyframes gt-celebration-ring {
   0%   { box-shadow: 0 0 0 0 rgba(249,115,22,0.6); }
   70%  { box-shadow: 0 0 0 12px rgba(249,115,22,0); }
   100% { box-shadow: 0 0 0 0 rgba(249,115,22,0); }
-}
-
-/* Subtle shimmer on the compact mission chips */
-.gt-mission-chip::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(249,115,22,0.07) 50%, transparent 100%);
-  background-size: 200% auto;
-  animation: gt-shimmer 3s linear infinite;
-  pointer-events: none;
 }
 
 /* ── Reduced Motion ── */

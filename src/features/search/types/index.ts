@@ -129,26 +129,26 @@ export function countActiveFilters(draft: FilterDraft, hideLinkedPRs: boolean): 
 export const PRESETS: { id: string; label: string; hint: string; draft: FilterDraft }[] = [
   {
     id: "starter",
-    label: "Good first issues",
-    hint: "The default: beginner labels in healthy, popular repos",
+    label: "Good first quests",
+    hint: "The default: beginner-labelled issues in healthy, popular repos",
     draft: DEFAULT,
   },
   {
     id: "fresh",
-    label: "Fresh & untouched",
+    label: "Fresh drops",
     hint: "Opened this week, zero comments: be the first one there",
     draft: { ...DEFAULT, issueAgeDays: 7, zeroComments: true },
   },
   {
     id: "big",
-    label: "Big-name projects",
-    hint: "10k+ star repos that are looking for help",
+    label: "Big guilds",
+    hint: "Epic and Legendary quests: 10k+ star repos looking for help",
     draft: { ...DEFAULT, labels: ["good first issue", "help wanted"], minStars: 10_000, minForks: 1_000, issueAgeDays: 90 },
   },
   {
     id: "answer",
-    label: "Answer a discussion",
-    hint: "Unanswered Q&A threads: progress toward Galaxy Brain",
+    label: "Help the village",
+    hint: "Unanswered Q&A discussions: progress toward Galaxy Brain",
     draft: { ...DEFAULT, contributionType: "discussion", labels: [], noAssignee: false, zeroComments: true },
   },
 ];

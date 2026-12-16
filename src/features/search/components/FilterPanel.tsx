@@ -215,13 +215,13 @@ export function FilterPanel({ onClose }: { onClose?: () => void }) {
 
   const submitLabel = effectiveSearching
     ? "Searching…"
-    : dirty ? "Apply changes" : isIssue ? "Search issues" : "Search discussions";
+    : dirty ? "Apply changes" : isIssue ? "Search quests" : "Search discussions";
 
   return (
     <form id="filter-panel" className="gt-filter-form" onSubmit={handleSubmit}>
       <div className="gt-filter-head">
-        <span className="gt-filter-head-title">
-          Filters
+        <span className="gt-filter-head-title gt-px">
+          Quest log
           {activeCount > 0 && <span className="gt-count" aria-label={`${activeCount} active`}>{activeCount}</span>}
         </span>
         <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
@@ -334,7 +334,7 @@ export function FilterPanel({ onClose }: { onClose?: () => void }) {
               aria-expanded={advancedOpen}
               aria-controls="filter-advanced-content"
             >
-              <span className="gt-section-label">Repository quality</span>
+              <span className="gt-section-label">Guild (repo) quality</span>
               <ChevronDown size={14} style={{ color: "var(--gt-text-subtle)", transform: advancedOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
             </button>
 

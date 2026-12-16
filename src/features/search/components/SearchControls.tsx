@@ -13,8 +13,8 @@ type Props = {
 };
 
 const TYPES = [
-  { val: "issue" as const, label: "Code issues", short: "Issues", Icon: Code2, desc: "Contribute code to open source" },
-  { val: "discussion" as const, label: "Discussions", short: "Discussions", Icon: MessagesSquare, desc: "Answer Q&A, earn Galaxy Brain" },
+  { val: "issue" as const, label: "Code quests", short: "Code", Icon: Code2, desc: "Contribute code to open source" },
+  { val: "discussion" as const, label: "Discussions", short: "Q&A", Icon: MessagesSquare, desc: "Answer Q&A, earn Galaxy Brain" },
 ];
 
 export function SearchControls({ onOpenFilters, activeFilterCount = 0, filtersOpen = false }: Props) {
@@ -81,7 +81,7 @@ export function SearchControls({ onOpenFilters, activeFilterCount = 0, filtersOp
           aria-controls="filter-panel"
         >
           <SlidersHorizontal size={15} />
-          Filters
+          Quest log
           {activeFilterCount > 0 && <span className="gt-count">{activeFilterCount}</span>}
         </button>
       )}
@@ -98,7 +98,7 @@ export function SearchControls({ onOpenFilters, activeFilterCount = 0, filtersOp
           type="search"
           enterKeyHint="search"
           aria-label={isDiscussion ? "Search GitHub discussions" : "Search GitHub issues"}
-          placeholder={isDiscussion ? "Search discussions by keyword…" : "Search issues by keyword…"}
+          placeholder={isDiscussion ? "Search discussions by keyword…" : "Search quests by keyword…"}
           value={draft.text}
           onChange={e => setDraft(p => ({ ...p, text: e.target.value }))}
         />

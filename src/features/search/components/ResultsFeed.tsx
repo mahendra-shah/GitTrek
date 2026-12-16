@@ -90,7 +90,7 @@ export function ResultsFeed() {
   const [legendOpen, setLegendOpen] = useState(false);
   const cursor = cursorHistory[currentPage - 1] ?? null;
   const perPage = isGuest ? 10 : 20;
-  const noun = applied.contributionType === "discussion" ? "discussions" : "issues";
+  const noun = applied.contributionType === "discussion" ? "discussions" : "quests";
 
   const searchQuery = useQuery<SearchResponse>({
     queryKey: ["search", applied, currentPage, cursor, sort, order, user?.login ?? null],
@@ -192,10 +192,10 @@ export function ResultsFeed() {
       <div className="gt-results-meta">
         <span className={`gt-results-count${loading ? " gt-results-count--busy" : ""}`} aria-live="polite">
           {loading ? (
-            <><Loader2 size={13} style={{ animation: "gt-spin 1s linear infinite" }} /> Scanning GitHub {noun}…</>
+            <><Loader2 size={13} style={{ animation: "gt-spin 1s linear infinite" }} /> Scouting {noun}…</>
           ) : searchQuery.data ? (
             `${searchQuery.data.total_count.toLocaleString()} ${noun} found`
-            + (searchQuery.data.filtered_out ? ` · ${searchQuery.data.filtered_out} skipped by repo filters` : "")
+            + (searchQuery.data.filtered_out ? ` · ${searchQuery.data.filtered_out} skipped by guild filters` : "")
             + (hiddenByPRs ? ` · ${hiddenByPRs} hidden with PRs` : "")
           ) : ""}
         </span>
@@ -239,8 +239,8 @@ export function ResultsFeed() {
             onClick={() => setLegendOpen(v => !v)}
             aria-expanded={legendOpen}
             aria-controls="gt-pr-legend"
-            title="What do the PR status badges mean?"
-            aria-label="PR status legend"
+            title="What do the quest statuses mean?"
+            aria-label="Quest status legend"
             style={legendOpen ? { color: "var(--gt-primary-text)", borderColor: "var(--gt-primary-ring)" } : undefined}
           >
             <CircleHelp size={15} />
@@ -269,15 +269,15 @@ export function ResultsFeed() {
         <div id="gt-pr-legend">
           <section aria-label="PR competition status labels" className="gt-pr-legend">
             <div className="gt-pr-legend-card">
-              <span className="gt-status gt-status--safe">✅ Available</span>
-              <p className="gt-pr-legend-desc">No linked open PR. Safe to pick up before you spend deep-focus time.</p>
+              <span className="gt-status gt-status--safe">● Open · no PRs</span>
+              <p className="gt-pr-legend-desc">No linked open PR. Safe to take before you spend deep-focus time.</p>
             </div>
             <div className="gt-pr-legend-card">
-              <span className="gt-status gt-status--danger">⚠️ Being Claimed</span>
+              <span className="gt-status gt-status--danger">Contested · rivals</span>
               <p className="gt-pr-legend-desc">An open PR already references this issue. Competition is likely.</p>
             </div>
             <div className="gt-pr-legend-card">
-              <span className="gt-status gt-status--warn">🔶 Work in Progress</span>
+              <span className="gt-status gt-status--warn">In progress</span>
               <p className="gt-pr-legend-desc">A draft PR or linked branch exists. Proceed with caution.</p>
             </div>
           </section>

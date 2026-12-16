@@ -33,8 +33,8 @@ function SearchLayout() {
     <section id="find" className="gt-container gt-finder" aria-labelledby="gt-find-title">
       <div className="gt-finder-head">
         <div className="gt-hide-sm">
-          <h2 id="gt-find-title">Find an issue</h2>
-          <p>Open issues from repos that pass your filters, checked for competing PRs.</p>
+          <h2 id="gt-find-title">Quest board</h2>
+          <p>Open issues from repos that pass your quest log, each checked for rival PRs.</p>
         </div>
         <PresetBar />
       </div>

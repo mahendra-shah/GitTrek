@@ -3,8 +3,8 @@ import { ArrowUpRight, Heart } from "lucide-react";
 import { SITE_FOOTER_BLURB, SPONSOR_URL } from "@/lib/site-copy";
 
 const PRODUCT_LINKS = [
-  { label: "Find issues", href: "/" },
-  { label: "Badge tracker", href: "/badges" },
+  { label: "Quest board", href: "/" },
+  { label: "Trophy room", href: "/badges" },
   { label: "Beginner's guide", href: "/guide" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/about#faq" },
@@ -24,12 +24,9 @@ export function Footer() {
       <div className="gt-container">
         <div className="gt-footer-top">
           <div className="gt-footer-brand">
-            <Link href="/" className="gt-logo">
-              <picture>
-                <source srcSet="/logo-light.svg" media="(prefers-color-scheme: dark)" />
-                <img src="/logo-dark.svg" alt="" />
-              </picture>
-              <span>Git<span className="gt-logo-accent">Trek</span></span>
+            <Link href="/" className="gt-logo" aria-label="GitTrek home">
+              <span className="gt-gem-logo" aria-hidden="true">◆</span>
+              <span className="gt-logo-word">GITTREK</span>
             </Link>
             <p className="gt-footer-blurb">{SITE_FOOTER_BLURB}</p>
             <a href={SPONSOR_URL} target="_blank" rel="noopener noreferrer" className="gt-sponsor-btn">
