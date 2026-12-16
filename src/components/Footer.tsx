@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Heart } from "lucide-react";
 import { SITE_FOOTER_BLURB, SPONSOR_URL } from "@/lib/site-copy";
+import { Logo } from "./Logo";
 
 const PRODUCT_LINKS = [
   { label: "Quest board", href: "/" },
@@ -24,10 +25,7 @@ export function Footer() {
       <div className="gt-container">
         <div className="gt-footer-top">
           <div className="gt-footer-brand">
-            <Link href="/" className="gt-logo" aria-label="GitTrek home">
-              <span className="gt-gem-logo" aria-hidden="true">◆</span>
-              <span className="gt-logo-word">GITTREK</span>
-            </Link>
+            <Logo />
             <p className="gt-footer-blurb">{SITE_FOOTER_BLURB}</p>
             <a href={SPONSOR_URL} target="_blank" rel="noopener noreferrer" className="gt-sponsor-btn">
               <Heart size={14} aria-hidden="true" /> Sponsor GitTrek

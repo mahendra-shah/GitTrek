@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { NavTabs } from "./NavTabs";
+import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { RateLimitDisplay } from "./RateLimitDisplay";
 import { GitHubIcon } from "./icons";
 import { SITE_HEADER_CONTEXT } from "@/lib/site-copy";
@@ -68,10 +70,7 @@ export function Header({ children }: { children?: React.ReactNode }) {
   return (
     <header className="gt-header">
       <div className="gt-container gt-header-inner">
-        <Link href="/" className="gt-logo" aria-label="GitTrek home">
-          <span className="gt-gem-logo" aria-hidden="true">◆</span>
-          <span className="gt-logo-word gt-logo-text">GITTREK</span>
-        </Link>
+        <Logo />
 
         <p className="sr-only">{SITE_HEADER_CONTEXT}</p>
 
@@ -93,6 +92,7 @@ export function Header({ children }: { children?: React.ReactNode }) {
             <GitHubIcon size={15} />
             <span>Star</span>
           </a>
+          <ThemeToggle />
           {authSection}
           {children}
         </div>

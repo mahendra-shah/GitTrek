@@ -8,6 +8,7 @@ import Providers from "./providers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TabBar } from "@/components/NavTabs";
+import { THEME_INIT_SCRIPT } from "@/hooks/useTheme";
 import { CANONICAL_DESCRIPTION } from "@/lib/site-copy";
 import "./globals.css";
 
@@ -117,9 +118,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning /* the inline script below sets data-theme before React hydrates */
       className={`${GeistSans.variable} ${GeistMono.variable} ${pixel.variable} h-full antialiased`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <meta name="google-site-verification" content="UsFU4pMFOO7PxsFZxlG1tiQTrix-YSckr7yhcRwzvEM" />
         <script
           type="application/ld+json"

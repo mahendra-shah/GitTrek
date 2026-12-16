@@ -28,7 +28,7 @@ Free browsing without signup. GitHub OAuth for full filters and badge tracking.
 | 🛡️ **Rate Limit Aware** | Real-time progress bar shows API quota consumption; warns on partial results |
 | 🦴 **Skeleton Loading** | Animated skeletons replace empty states during fetch, eliminating layout shift |
 | 🎨 **Design Token System** | Entire UI driven by CSS variables in a single `theme.css` file |
-| 🌗 **Dark / Light Mode** | Follows OS preference automatically via `prefers-color-scheme` |
+| 🌗 **Night / Parchment themes** | Follows your OS by default; switch manually from the header (choice is saved on your device) |
 
 ---
 
@@ -134,8 +134,7 @@ open-dev/
 │       ├── env.ts                       # Type-safe environment variable validation
 │       └── theme.css                    # 🎨 Single source of truth for all design tokens
 ├── public/
-│   ├── logo-light.svg                   # Brand logo (used in both modes)
-│   └── favicon.ico
+│   └── favicon.svg                      # GitTrek mark (also src/app/icon.svg)
 └── docs/
     ├── ARCHITECTURE.md                  # Component-level architecture deep dive
     └── SYSTEM_DESIGN.md                 # Data flow, API design, rate limiting strategy

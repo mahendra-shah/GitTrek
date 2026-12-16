@@ -2,7 +2,9 @@
    GitTrek Design Tokens — Single Source of Truth
    ==================================================== */
 
-/* Quest theme. Night = dark (default). Parchment = light (prefers-color-scheme: light).
+/* Quest theme. Parchment = light (default values below). Night = dark, applied with
+   <html data-theme="dark">. The attribute is set before first paint by an inline script in
+   layout.tsx, from the saved choice (localStorage "gt-theme") or the OS setting.
    Contrast ratios are against --gt-card unless noted. */
 :root {
   color-scheme: light;
@@ -91,71 +93,69 @@
   --gt-modal-item-bg:     rgba(255,255,255,0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
+:root[data-theme="dark"] {
+  color-scheme: dark;
 
-    /* ── NIGHT (dark) ── */
-    --gt-bg:            #0e0b1f;
-    --gt-card:          #17132c;
-    --gt-card-hover:    #1e1938;
-    --gt-surface:       #1b1734;
-    --gt-sidebar:       #130f27;
-    --gt-text:          #ece9ff;   /* 15.6:1 */
-    --gt-text-muted:    #b8b2e0;   /* 9.4:1 */
-    --gt-text-subtle:   #8f8ab8;   /* 5.4:1 */
-    --gt-border:        #2a2448;
-    --gt-border-strong: #3b3463;
-    --gt-grid-line:     rgba(255, 255, 255, 0.035);
-    --gt-shadow:        0 1px 2px rgba(0, 0, 0, 0.45);
-    --gt-shadow-hover:  0 1px 2px rgba(0, 0, 0, 0.45), 0 18px 40px -20px rgba(124, 58, 237, 0.75);
-    --gt-shadow-pop:    0 20px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  /* ── NIGHT (dark) ── */
+  --gt-bg:            #0e0b1f;
+  --gt-card:          #17132c;
+  --gt-card-hover:    #1e1938;
+  --gt-surface:       #1b1734;
+  --gt-sidebar:       #130f27;
+  --gt-text:          #ece9ff;   /* 15.6:1 */
+  --gt-text-muted:    #b8b2e0;   /* 9.4:1 */
+  --gt-text-subtle:   #8f8ab8;   /* 5.4:1 */
+  --gt-border:        #2a2448;
+  --gt-border-strong: #3b3463;
+  --gt-grid-line:     rgba(255, 255, 255, 0.035);
+  --gt-shadow:        0 1px 2px rgba(0, 0, 0, 0.45);
+  --gt-shadow-hover:  0 1px 2px rgba(0, 0, 0, 0.45), 0 18px 40px -20px rgba(124, 58, 237, 0.75);
+  --gt-shadow-pop:    0 20px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
 
-    --gt-primary:       #7c3aed;
-    --gt-primary-dark:  #6d28d9;
-    --gt-primary-deep:  #4c1d95;
-    --gt-primary-text:  #c4b5fd;   /* 9.0:1 */
-    --gt-primary-glow:  rgba(139, 92, 246, 0.16);
-    --gt-primary-ring:  rgba(167, 139, 250, 0.45);
-    --gt-gold:          #fde047;
-    --gt-gold-deep:     #b45309;
-    --gt-gold-text:     #fde047;   /* 13.1:1 */
-    --gt-gold-glow:     rgba(253, 224, 71, 0.35);
-    --gt-xp:            linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6);
+  --gt-primary:       #7c3aed;
+  --gt-primary-dark:  #6d28d9;
+  --gt-primary-deep:  #4c1d95;
+  --gt-primary-text:  #c4b5fd;   /* 9.0:1 */
+  --gt-primary-glow:  rgba(139, 92, 246, 0.16);
+  --gt-primary-ring:  rgba(167, 139, 250, 0.45);
+  --gt-gold:          #fde047;
+  --gt-gold-deep:     #b45309;
+  --gt-gold-text:     #fde047;   /* 13.1:1 */
+  --gt-gold-glow:     rgba(253, 224, 71, 0.35);
+  --gt-xp:            linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6);
 
-    --gt-header-bg:           rgba(14, 11, 31, 0.78);
-    --gt-header-border:       #241f40;
-    --gt-header-text:         #ece9ff;
-    --gt-header-nav-inactive: #b8b2e0;
-    --gt-header-rl-bg:        #17132c;
-    --gt-header-rl-border:    #2a2448;
-    --gt-header-rl-text:      #b8b2e0;
+  --gt-header-bg:           rgba(14, 11, 31, 0.78);
+  --gt-header-border:       #241f40;
+  --gt-header-text:         #ece9ff;
+  --gt-header-nav-inactive: #b8b2e0;
+  --gt-header-rl-bg:        #17132c;
+  --gt-header-rl-border:    #2a2448;
+  --gt-header-rl-text:      #b8b2e0;
 
-    --gt-input-bg:      #120e26;
-    --gt-input-text:    #ece9ff;
-    --gt-input-border:  #3b3463;
+  --gt-input-bg:      #120e26;
+  --gt-input-text:    #ece9ff;
+  --gt-input-border:  #3b3463;
 
-    --gt-safe-bg:      rgba(74, 222, 128, 0.10);
-    --gt-safe-text:    #4ade80;
-    --gt-safe-border:  rgba(74, 222, 128, 0.32);
-    --gt-warn-bg:      rgba(251, 191, 36, 0.10);
-    --gt-warn-text:    #fcd34d;
-    --gt-warn-border:  rgba(251, 191, 36, 0.32);
-    --gt-danger-bg:    rgba(251, 113, 133, 0.10);
-    --gt-danger-text:  #fb7185;
-    --gt-danger-border:rgba(251, 113, 133, 0.32);
-    --gt-info-bg:      rgba(34, 211, 238, 0.10);
-    --gt-info-text:    #67e8f9;
-    --gt-info-border:  rgba(34, 211, 238, 0.32);
+  --gt-safe-bg:      rgba(74, 222, 128, 0.10);
+  --gt-safe-text:    #4ade80;
+  --gt-safe-border:  rgba(74, 222, 128, 0.32);
+  --gt-warn-bg:      rgba(251, 191, 36, 0.10);
+  --gt-warn-text:    #fcd34d;
+  --gt-warn-border:  rgba(251, 191, 36, 0.32);
+  --gt-danger-bg:    rgba(251, 113, 133, 0.10);
+  --gt-danger-text:  #fb7185;
+  --gt-danger-border:rgba(251, 113, 133, 0.32);
+  --gt-info-bg:      rgba(34, 211, 238, 0.10);
+  --gt-info-text:    #67e8f9;
+  --gt-info-border:  rgba(34, 211, 238, 0.32);
 
-    --gt-r-unknown: #8f8ab8;
-    --gt-r-common:  #94a3b8;
-    --gt-r-rare:    #38bdf8;
-    --gt-r-epic:    #c084fc;
-    --gt-r-legend:  #fde047;
+  --gt-r-unknown: #8f8ab8;
+  --gt-r-common:  #94a3b8;
+  --gt-r-rare:    #38bdf8;
+  --gt-r-epic:    #c084fc;
+  --gt-r-legend:  #fde047;
 
-    --gt-star:         #fbbf24;
-  }
+  --gt-star:         #fbbf24;
 }
 
 /* ── Keyframe Animations ── */
