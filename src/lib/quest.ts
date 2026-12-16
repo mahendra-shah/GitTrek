@@ -10,7 +10,7 @@ import type { BadgeResult } from "@/lib/github/badges";
 export type Rarity = "unknown" | "common" | "rare" | "epic" | "legendary";
 
 export const RARITY_LABEL: Record<Rarity, string> = {
-  unknown: "???",
+  unknown: "Hidden",
   common: "Common",
   rare: "Rare",
   epic: "Epic",
@@ -18,7 +18,7 @@ export const RARITY_LABEL: Record<Rarity, string> = {
 };
 
 export const RARITY_ICON: Record<Rarity, string> = {
-  unknown: "❔",
+  unknown: "◆",
   common: "🔧",
   rare: "🛡️",
   epic: "📜",

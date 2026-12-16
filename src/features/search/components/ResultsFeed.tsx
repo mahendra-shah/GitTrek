@@ -293,8 +293,8 @@ export function ResultsFeed() {
           <p>
             <strong>Guest mode:</strong>{" "}
             {qualityApplied === false
-              ? "PR status and repo filters (stars, forks, last push) need sign-in."
-              : "PR status is hidden."}
+              ? "sign in to reveal each quest's rarity and rival PRs, and to apply repo filters (stars, forks, last push)."
+              : "sign in to see which quests already have rival PRs."}
             <span className="gt-hide-sm"> You get {perPage}{" "}results per page.</span>
           </p>
           <a href="/api/auth/login" className="gt-btn gt-btn--primary gt-btn--sm">Sign in</a>

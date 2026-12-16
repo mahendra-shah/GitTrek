@@ -137,9 +137,10 @@ describe('IssueCard Component', () => {
     expect(screen.getByRole('link', { name: /Take quest/ })).toHaveAttribute('href', mockIssue.htmlUrl);
   });
 
-  it('marks rarity unknown when repo stats are missing', () => {
+  it('hides rarity quietly when repo stats are missing', () => {
     render(<IssueCard issue={{ ...mockIssue, repository: { ...mockIssue.repository, stars: 0, forks: 0 } }} isGuest />);
-    expect(screen.getByText('???')).toBeInTheDocument();
+    expect(screen.getByLabelText('Rarity hidden')).toBeInTheDocument();
+    expect(screen.queryByText(/COMMON|RARE|EPIC|LEGENDARY/)).not.toBeInTheDocument();
   });
 
   it('counts rivals and switches the action on contested quests', () => {

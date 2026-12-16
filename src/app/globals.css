@@ -1596,7 +1596,7 @@ a {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--rc) 55%, transparent);
 }
 .gt-gem--sm { width: 40px; height: 40px; border-radius: 11px; font-size: 19px; }
-.gt-gem--unknown { --rc: var(--gt-r-unknown); }
+.gt-gem--unknown { --rc: var(--gt-r-unknown); font-size: 20px; color: var(--gt-r-unknown); opacity: 0.75; }
 .gt-gem--common  { --rc: var(--gt-r-common); }
 .gt-gem--rare    { --rc: var(--gt-r-rare); }
 .gt-gem--epic    { --rc: var(--gt-r-epic); }

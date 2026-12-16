@@ -140,10 +140,11 @@ export function IssueCard({ issue, isGuest, appliedLabels = [], animationDelay =
       {rarity ? (
         <span
           className={`gt-gem gt-gem--${rarity}`}
-          title={rarity === "unknown" ? "Rarity unknown: sign in to load repo stats" : `${RARITY_LABEL[rarity]} quest: ${fmt(issue.repository.stars)} stars`}
+          title={rarity === "unknown" ? "Rarity hidden: sign in to load repo stats" : `${RARITY_LABEL[rarity]} quest: ${fmt(issue.repository.stars)} stars`}
+          aria-label={rarity === "unknown" ? "Rarity hidden" : `${RARITY_LABEL[rarity]} quest`}
         >
           <span aria-hidden="true">{RARITY_ICON[rarity]}</span>
-          <small>{RARITY_LABEL[rarity].toUpperCase()}</small>
+          {rarity !== "unknown" && <small aria-hidden="true">{RARITY_LABEL[rarity].toUpperCase()}</small>}
         </span>
       ) : (
         <span className="gt-gem gt-gem--discussion" title="Discussion quest">
