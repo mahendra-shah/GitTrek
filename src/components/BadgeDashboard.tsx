@@ -11,6 +11,8 @@ import {
 import type { UnifiedBadgeApiJson } from "@/lib/github/fetch-unified-badges";
 import { BadgeCard, BadgeCardSkeleton } from "@/components/BadgeCard";
 import { FocusBadge } from "@/components/FocusBadge";
+import { GitHubIcon } from "@/components/icons";
+import { Lock, RefreshCw, TriangleAlert, UserX } from "lucide-react";
 
 type Props = {
   username: string;
@@ -55,12 +57,13 @@ export function BadgeDashboard({ username, isOwnProfile }: Props) {
     }
     return null;
   });
-  const [fetchError, setFetchError] = useState(false);
+  /** null = ok; "auth" = no token available (guest without bot token); "rate" = rate limited; "error" = anything else */
+  const [fetchError, setFetchError] = useState<null | "auth" | "rate" | "error">(null);
 
   const fetchAll = useCallback(
     async (forceRefresh = false) => {
       setNotFound(false);
-      setFetchError(false);
+      setFetchError(null);
       setIsRefreshing(true);
 
       if (!forceRefresh) {
@@ -82,7 +85,7 @@ export function BadgeDashboard({ username, isOwnProfile }: Props) {
       }
 
       if (!res.ok) {
-        setFetchError(true);
+        setFetchError(res.status === 401 ? "auth" : res.status === 429 ? "rate" : "error");
         setIsRefreshing(false);
         return;
       }
@@ -109,45 +112,47 @@ export function BadgeDashboard({ username, isOwnProfile }: Props) {
 
   if (notFound) {
     return (
-      <div style={{
-        display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-        padding: "64px 20px", background: "var(--gt-card)", border: "1px dashed var(--gt-border-strong)",
-        borderRadius: 14, textAlign: "center", gap: 16
-      }}>
-        <div style={{ fontSize: 48, filter: "grayscale(100%) opacity(50%)" }}>👻</div>
-        <div>
-          <h2 style={{ margin: "0 0 8px", fontSize: 20, fontWeight: 600, color: "var(--gt-text)" }}>User Not Found</h2>
-          <p style={{ margin: 0, fontSize: 14, color: "var(--gt-text-muted)", maxWidth: 340 }}>
-            We couldn&apos;t find a GitHub user with the handle <strong>@{username}</strong>. They might have changed their username or deleted their account.
-          </p>
-        </div>
+      <div className="gt-state-card" style={{ borderStyle: "dashed" }}>
+        <span className="gt-empty-icon" aria-hidden="true"><UserX size={20} /></span>
+        <h2>User not found</h2>
+        <p>
+          We couldn&apos;t find a GitHub user called <strong>@{username}</strong>. They may have changed
+          their username, or it might be an organization rather than a person.
+        </p>
+      </div>
+    );
+  }
+
+  if (fetchError === "auth") {
+    return (
+      <div className="gt-state-card">
+        <span className="gt-empty-icon" aria-hidden="true"><Lock size={20} /></span>
+        <h2>Sign in to look up badges</h2>
+        <p>
+          Badge progress comes from GitHub&apos;s GraphQL API, which needs a GitHub login. Sign in once and you
+          can look up any public profile, including <strong>@{username}</strong>.
+        </p>
+        <a href="/api/auth/login" className="gt-btn gt-btn--primary">
+          <GitHubIcon size={14} /> Sign in with GitHub
+        </a>
       </div>
     );
   }
 
   if (fetchError) {
+    const rate = fetchError === "rate";
     return (
-      <div style={{
-        display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-        padding: "64px 20px", background: "var(--gt-danger-bg)", border: "1px solid var(--gt-danger-border)",
-        borderRadius: 14, textAlign: "center", gap: 16
-      }}>
-        <div style={{ fontSize: 40 }}>⚠️</div>
-        <div>
-          <h2 style={{ margin: "0 0 8px", fontSize: 18, fontWeight: 600, color: "var(--gt-danger-text)" }}>Failed to load badges</h2>
-          <p style={{ margin: "0 0 16px", fontSize: 14, color: "var(--gt-text-muted)", maxWidth: 340 }}>
-            GitHub&apos;s API returned an error. This may be a rate limit or temporary outage.
-          </p>
-          <button
-            onClick={() => { setFetchError(false); fetchAll(true); }}
-            style={{
-              background: "var(--gt-primary)", color: "#fff", border: "none", borderRadius: 8,
-              padding: "8px 18px", fontSize: 14, fontWeight: 700, cursor: "pointer",
-            }}
-          >
-            Try again
-          </button>
-        </div>
+      <div className="gt-state-card gt-state-card--danger" role="alert">
+        <span className="gt-empty-icon" aria-hidden="true"><TriangleAlert size={20} /></span>
+        <h2>{rate ? "Too many lookups" : "Couldn't load badges"}</h2>
+        <p>
+          {rate
+            ? "GitHub's API rate limit was hit. Wait a minute and try again, or sign in to use your own quota."
+            : "GitHub's API returned an error. This is usually temporary."}
+        </p>
+        <button type="button" className="gt-btn gt-btn--secondary" onClick={() => fetchAll(true)}>
+          Try again
+        </button>
       </div>
     );
   }
@@ -168,60 +173,39 @@ export function BadgeDashboard({ username, isOwnProfile }: Props) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 14,
-          padding: "16px 20px",
-          background: "var(--gt-card)",
-          border: "1px solid var(--gt-border)",
-          borderRadius: 14,
-        }}
-      >
+      <div className="gt-panel" style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 16px" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`https://github.com/${username}.png?size=64`}
-          alt={`${username}'s GitHub avatar`}
-          width={48}
-          height={48}
-          style={{ borderRadius: "50%", flexShrink: 0 }}
+          src={`https://github.com/${username}.png?size=96`}
+          alt=""
+          width={44}
+          height={44}
+          className="gt-avatar"
+          style={{ width: 44, height: 44 }}
         />
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 17, fontWeight: 700, color: "var(--gt-text)" }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <a
+            href={`https://github.com/${username}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ fontSize: 16, fontWeight: 600, color: "var(--gt-text)" }}
+          >
             @{username}
+          </a>
+          <div style={{ fontSize: 12, color: "var(--gt-text-subtle)", marginTop: 2 }}>
+            {isOwnProfile ? "Your profile · cached for 1 hour" : "Public profile"}
           </div>
-          {!isOwnProfile && (
-            <div style={{ fontSize: 12, color: "var(--gt-text-subtle)", marginTop: 2 }}>
-              Viewing public profile
-            </div>
-          )}
         </div>
 
         <button
           id="badge-refresh-btn"
+          type="button"
           onClick={() => fetchAll(true)}
           disabled={isRefreshing}
           title="Refresh badge progress"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-            padding: "6px 14px",
-            fontSize: 13,
-            fontWeight: 600,
-            color: isRefreshing ? "var(--gt-text-muted)" : "var(--gt-primary)",
-            background: "transparent",
-            border: "1px solid var(--gt-border)",
-            borderRadius: 8,
-            cursor: isRefreshing ? "not-allowed" : "pointer",
-            transition: "all 0.2s ease",
-            flexShrink: 0,
-          }}
+          className="gt-btn gt-btn--secondary gt-btn--sm"
         >
-          <span style={{ display: "inline-block", animation: isRefreshing ? "gt-spin 1s linear infinite" : "none" }}>
-            ⟳
-          </span>
+          <RefreshCw size={13} style={{ animation: isRefreshing ? "gt-spin 1s linear infinite" : "none" }} />
           {isRefreshing ? "Refreshing…" : "Refresh"}
         </button>
       </div>
@@ -247,7 +231,8 @@ export function BadgeDashboard({ username, isOwnProfile }: Props) {
         not officially documented by GitHub. Data cached for 1 hour —{" "}
         <button
           onClick={() => fetchAll(true)}
-          style={{ background: "none", border: "none", color: "var(--gt-primary)", cursor: "pointer", fontSize: 12, padding: 0, textDecoration: "underline" }}
+          className="gt-link"
+          style={{ fontSize: 12 }}
         >
           refresh now
         </button>

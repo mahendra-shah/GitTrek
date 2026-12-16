@@ -106,7 +106,7 @@ export default function GuidePage() {
   );
 
   return (
-    <main style={{ maxWidth: 820, margin: "0 auto", padding: "40px 24px 64px", lineHeight: 1.65 }}>
+    <main id="main-content" style={{ width: "100%", maxWidth: 820, margin: "0 auto", padding: "40px 24px 64px", lineHeight: 1.65 }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }} />
 

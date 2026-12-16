@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { Plus, X } from "lucide-react";
 
 type TagInputProps = {
   id: string;
@@ -8,61 +9,81 @@ type TagInputProps = {
   onChange: (tags: string[]) => void;
   suggestions: string[];
   placeholder?: string;
+  /** Singular noun used in feedback text, e.g. "label" → "Add custom label". */
+  noun?: string;
 };
 
-export function TagInput({ id, value, onChange, suggestions, placeholder }: TagInputProps) {
+const norm = (s: string) => s.trim().toLowerCase();
+
+export function TagInput({ id, value, onChange, suggestions, placeholder, noun = "tag" }: TagInputProps) {
   const [inputValue, setInputValue] = useState("");
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listId = useId();
 
-  const filtered = suggestions.filter(
-    s => s.toLowerCase().includes(inputValue.toLowerCase()) && !value.includes(s)
-  );
+  const query = inputValue.trim();
+  const selected = new Set(value.map(norm));
+  const filtered = suggestions.filter(s => !selected.has(norm(s)) && norm(s).includes(norm(query)));
+  const exactMatch = suggestions.some(s => norm(s) === norm(query));
+  const alreadyAdded = query !== "" && selected.has(norm(query));
+  const showCustom = query !== "" && !exactMatch && !alreadyAdded;
 
-  const add = (tag: string) => {
-    const t = tag.trim();
-    if (t && !value.includes(t)) onChange([...value, t]);
+  // Options in display order: custom entry first (when typing something new), then suggestions.
+  const options: { label: string; custom: boolean }[] = [
+    ...(showCustom ? [{ label: query, custom: true }] : []),
+    ...filtered.map(label => ({ label, custom: false })),
+  ];
+  const activeIndex = Math.min(active, Math.max(options.length - 1, 0));
+
+  const add = (raw: string) => {
+    const t = raw.trim();
+    if (t && !selected.has(norm(t))) {
+      // Prefer the canonical casing from suggestions ("TypeScript", not "typescript").
+      const canonical = suggestions.find(s => norm(s) === norm(t)) ?? t;
+      onChange([...value, canonical]);
+    }
     setInputValue("");
-    setOpen(false);
-    inputRef.current?.focus();
+    setActive(0);
   };
 
   const remove = (tag: string) => onChange(value.filter(t => t !== tag));
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
+    if (e.nativeEvent.isComposing) return; // let IMEs finish composing before Enter adds
+    if (e.key === "Enter" || e.key === ",") {
+      if (!query && e.key === "Enter") return; // empty Enter submits the filter form
       e.preventDefault();
-      if (inputValue.trim()) add(inputValue);
+      const pick = open && options[activeIndex] ? options[activeIndex].label : query;
+      add(pick);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpen(true);
+      setActive(i => Math.min(i + 1, options.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive(i => Math.max(i - 1, 0));
+    } else if (e.key === "Backspace" && !inputValue && value.length) {
+      remove(value[value.length - 1]);
+    } else if (e.key === "Escape") {
+      setOpen(false);
     }
-    else if (e.key === "Backspace" && !inputValue && value.length) remove(value[value.length - 1]);
-    else if (e.key === "Escape") setOpen(false);
   };
 
+  const menuOpen = open && options.length > 0;
+
   return (
-    <div style={{ position: "relative" }}>
-      <div
-        style={{ display: "flex", flexWrap: "wrap", gap: 6, cursor: "text" }}
-        onClick={() => inputRef.current?.focus()}
-      >
+    <div className="gt-tags">
+      <div className="gt-tags-row" onClick={() => inputRef.current?.focus()}>
         {value.map(tag => (
-          <span
-            key={tag}
-            style={{
-              display: "inline-flex", alignItems: "center", gap: 4,
-              background: "rgba(249,115,22,0.15)",
-              color: "var(--gt-primary)",
-              border: "1px solid rgba(249,115,22,0.3)",
-              borderRadius: 6, padding: "2px 8px", fontSize: 12, fontWeight: 600,
-            }}
-          >
-            {tag}
+          <span key={tag} className="gt-tag">
+            <span>{tag}</span>
             <button
               type="button"
+              aria-label={`Remove ${tag}`}
               onClick={e => { e.stopPropagation(); remove(tag); }}
-              style={{ background: "none", border: "none", cursor: "pointer",
-                color: "var(--gt-primary)", fontSize: 12, padding: 0, lineHeight: 1 }}
             >
-              ×
+              <X size={12} />
             </button>
           </span>
         ))}
@@ -70,43 +91,49 @@ export function TagInput({ id, value, onChange, suggestions, placeholder }: TagI
           ref={inputRef}
           id={id}
           type="text"
+          role="combobox"
+          aria-expanded={menuOpen}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          autoComplete="off"
           value={inputValue}
-          onChange={e => { setInputValue(e.target.value); setOpen(true); }}
+          onChange={e => { setInputValue(e.target.value); setOpen(true); setActive(0); }}
           onFocus={() => setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 150)}
+          onBlur={() => setOpen(false)}
           onKeyDown={handleKeyDown}
           placeholder={value.length === 0 ? placeholder : ""}
-          style={{
-            flex: 1, minWidth: 80, background: "transparent", border: "none",
-            outline: "none", color: "var(--gt-input-text)", fontSize: 13,
-          }}
         />
       </div>
 
-      {open && filtered.length > 0 && (
-        <div style={{
-          position: "absolute", top: "calc(100% + 8px)", left: 0, right: 0, zIndex: 30,
-          background: "var(--gt-input-bg)", border: "1px solid var(--gt-border-strong)",
-          borderRadius: 8, overflow: "hidden", maxHeight: 200, overflowY: "auto",
-          boxShadow: "0 4px 16px rgba(0,0,0,0.3)",
-        }}>
-          {filtered.map(s => (
+      {menuOpen && (
+        <div className="gt-tags-menu" id={listId} role="listbox">
+          {options.map((opt, i) => (
             <button
-              key={s}
+              key={`${opt.custom ? "custom" : "s"}-${opt.label}`}
               type="button"
-              onClick={() => add(s)}
-              style={{
-                display: "block", width: "100%", textAlign: "left",
-                padding: "8px 12px", background: "none", border: "none",
-                color: "var(--gt-input-text)", fontSize: 13, cursor: "pointer",
-              }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(249,115,22,0.1)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "none"; }}
+              role="option"
+              tabIndex={-1}
+              aria-selected={i === activeIndex}
+              data-active={i === activeIndex}
+              className={`gt-tags-option${opt.custom ? " gt-tags-option--custom" : ""}`}
+              // mousedown + preventDefault keeps focus in the input, so the menu cannot close
+              // (and swallow the click) before the selection registers — see issue #14.
+              onMouseDown={e => { e.preventDefault(); add(opt.label); }}
+              onMouseEnter={() => setActive(i)}
             >
-              {s}
+              {opt.custom ? <><Plus size={13} /> Add custom {noun} “{opt.label}”</> : opt.label}
             </button>
           ))}
         </div>
+      )}
+
+      {open && alreadyAdded && (
+        <p className="gt-tags-hint" role="status">“{query}” is already selected.</p>
+      )}
+      {open && showCustom && filtered.length === 0 && (
+        <p className="gt-tags-hint" role="status">
+          No common {noun} matches. Press Enter to filter by “{query}” exactly as typed.
+        </p>
       )}
     </div>
   );

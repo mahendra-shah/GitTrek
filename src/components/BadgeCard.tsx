@@ -202,6 +202,7 @@ export function BadgeCard({ badge, loopUrl, username, isHighlighted, index = 0, 
       {loopUrl && !isMaxed && !isNotTrackable && (
         <a
           href={loopUrl}
+          {...(loopUrl.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className="gt-loop-cta"
           style={{
             display: "block",
@@ -216,8 +217,10 @@ export function BadgeCard({ badge, loopUrl, username, isHighlighted, index = 0, 
             textAlign: "left",
           }}
         >
-          {loopUrl.includes("discussions") 
-            ? "🧠 Find Discussions to answer →" 
+          {badge.key === "publicSponsor"
+            ? "💖 Sponsor GitTrek on GitHub to earn it →"
+            : loopUrl.includes("discussions")
+            ? "🧠 Find Discussions to answer →"
             : badge.key === "starstruck"
             ? "🌟 Find popular projects to join →"
             : "🔍 Find issues to merge →"}

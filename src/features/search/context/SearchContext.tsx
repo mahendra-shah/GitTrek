@@ -30,6 +30,10 @@ type SearchState = {
   // UI State
   isSearching: boolean;
   setIsSearching: React.Dispatch<React.SetStateAction<boolean>>;
+
+  /** Whether the last search could apply repo-quality filters (false on the anonymous REST fallback). */
+  qualityApplied: boolean | null;
+  setQualityApplied: React.Dispatch<React.SetStateAction<boolean | null>>;
 };
 
 const SearchContext = createContext<SearchState | undefined>(undefined);
@@ -49,6 +53,7 @@ export function SearchProvider({
   const [order, setOrder] = useState<"asc" | "desc">(initialState?.order || "desc");
   const [hideLinkedPRs, setHideLinkedPRs] = useState(initialState?.hideLinkedPRs || false);
   const [isSearching, setIsSearching] = useState(false);
+  const [qualityApplied, setQualityApplied] = useState<boolean | null>(null);
 
   return (
     <SearchContext.Provider
@@ -60,7 +65,8 @@ export function SearchProvider({
         sort, setSort,
         order, setOrder,
         hideLinkedPRs, setHideLinkedPRs,
-        isSearching, setIsSearching
+        isSearching, setIsSearching,
+        qualityApplied, setQualityApplied,
       }}
     >
       {children}

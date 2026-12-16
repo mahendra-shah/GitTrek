@@ -1,160 +1,76 @@
 "use client";
 
-import { useState, Suspense, useEffect } from "react";
-import Link from "next/link";
-import { SlidersHorizontal, X } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState, Suspense } from "react";
 
-import { SITE_SUBLINE } from "../lib/site-copy";
 import { SearchProvider, useSearch } from "../features/search/context/SearchContext";
 import { useUrlSync } from "../features/search/hooks/useUrlSync";
 import { FilterPanel } from "../features/search/components/FilterPanel";
 import { SearchControls } from "../features/search/components/SearchControls";
 import { ResultsFeed } from "../features/search/components/ResultsFeed";
+import { PresetBar } from "../features/search/components/PresetBar";
 import { countActiveFilters } from "../features/search/types";
 
-// This layout orchestrator manages the mobile filter sidebar and basic page structure.
+// Lays out the filter sidebar (a bottom sheet on mobile) next to the results.
 function SearchLayout() {
   const { draft, hideLinkedPRs } = useSearch();
   const [filterOpen, setFilterOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  
-  useEffect(() => setMounted(true), []);
-
-  const sessionQuery = useQuery({
-    queryKey: ["session"],
-    queryFn: async () => {
-      const r = await fetch("/api/auth/me");
-      if (r.status === 401) return null;
-      if (!r.ok) throw new Error("session_error");
-      return r.json();
-    },
-    staleTime: 0, // Always re-validate session with the server — never serve from cache
-  });
-
-  const isGuest = mounted && !sessionQuery.isLoading && sessionQuery.data === null;
   const activeFilterCount = countActiveFilters(draft, hideLinkedPRs);
 
-  return (
-    <main id="main-content" style={{ flex: 1, maxWidth: 1280, margin: "0 auto", width: "100%", padding: "32px 24px" }}>
-      {isGuest && (
-        <div style={{
-          background: "rgba(249,115,22,0.08)", border: "1px solid rgba(249,115,22,0.2)",
-          borderRadius: 10, padding: "12px 20px", marginBottom: 28, textAlign: "center",
-          fontSize: 13, color: "var(--gt-warn-text)",
-        }}>
-          Guests get basic search. ·{" "}
-          <button
-            onClick={() => { window.location.href = "/api/auth/login"; }}
-            style={{
-              background: "none", border: "none", cursor: "pointer",
-              color: "var(--gt-primary)", fontWeight: 700, textDecoration: "underline", padding: 0
-            }}
-          >
-            Sign in with GitHub
-          </button>
-          {" "}to unlock deep Repository Quality Gates (Stars, Forks, Activity).
-          {" "}
-          <Link href="/guide" style={{ color: "var(--gt-primary)", fontWeight: 700 }}>
-            New to open source? Read the beginner&apos;s guide →
-          </Link>
-        </div>
-      )}
+  // Escape closes the mobile sheet; lock page scroll while it is open.
+  useEffect(() => {
+    if (!filterOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFilterOpen(false); };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [filterOpen]);
 
-      {/* Hero row */}
-      <div className="gt-hero-row">
-        <div className="gt-hero-text">
-          <h1 style={{
-            fontSize: "clamp(1.15rem, 2.6vw, 1.5rem)",
-            fontWeight: 800,
-            color: "var(--gt-text)",
-            letterSpacing: "-0.02em",
-            margin: "0 0 4px",
-            lineHeight: 1.2,
-          }}>
-            Don&apos;t get sniped on GitHub issues.
-          </h1>
-          <p style={{ fontSize: 13, color: "var(--gt-text-muted)", margin: 0, lineHeight: 1.45 }}>
-            {SITE_SUBLINE}
-          </p>
+  return (
+    <section id="find" className="gt-container gt-finder" aria-labelledby="gt-find-title">
+      <div className="gt-finder-head">
+        <div className="gt-hide-sm">
+          <h2 id="gt-find-title">Find an issue</h2>
+          <p>Open issues from repos that pass your filters, checked for competing PRs.</p>
         </div>
+        <PresetBar />
       </div>
 
-      {/* Backdrop for mobile drawer dismissal */}
-      {filterOpen && (
-        <div 
-          onClick={() => setFilterOpen(false)}
-          style={{
-            position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
-            background: "rgba(0,0,0,0.4)", backdropFilter: "blur(4px)",
-            zIndex: 1000, cursor: "pointer"
-          }}
-        />
-      )}
+      {filterOpen && <div className="gt-filter-overlay" onClick={() => setFilterOpen(false)} aria-hidden="true" />}
 
       <div className="gt-layout-grid">
-        <aside className={`gt-filter-aside${filterOpen ? " open" : ""}`} style={{ zIndex: 1001 }}>
-          <div
-            className="gt-filter-inner"
-            style={{
-              background: "var(--gt-sidebar)", border: "none",
-              borderRadius: 14, padding: 20,
-              boxShadow: "var(--gt-shadow)",
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <div className="gt-mobile-filter-btn" style={{ justifyContent: "flex-end", marginBottom: 12 }}>
-              <button
-                onClick={() => setFilterOpen(false)}
-                style={{
-                  background: "none", border: "none", cursor: "pointer",
-                  color: "var(--gt-text-muted)", display: "flex", alignItems: "center",
-                  gap: 6, fontSize: 13, fontWeight: 600, padding: "4px 8px",
-                }}
-                aria-label="Close filters"
-              >
-                <X size={16} /> Close
-              </button>
-            </div>
-            {/* Decoupled Filter Panel */}
-            <FilterPanel onClose={() => setFilterOpen(false)} />
+        <aside
+          className={`gt-filter-aside${filterOpen ? " open" : ""}`}
+          aria-label="Search filters"
+        >
+          <div className="gt-filter-inner gt-panel">
+            <FilterPanel onClose={filterOpen ? () => setFilterOpen(false) : undefined} />
           </div>
         </aside>
 
-        <section>
-          <div className="gt-mobile-filter-btn" style={{ marginBottom: 12 }}>
-            <button
-              onClick={() => setFilterOpen(true)}
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 8,
-                padding: "9px 16px", borderRadius: 10, fontSize: 14, fontWeight: 600,
-                background: "var(--gt-card)", border: "1px solid var(--gt-border)",
-                color: "var(--gt-text)", cursor: "pointer",
-                boxShadow: "var(--gt-shadow)",
-              }}
-              aria-expanded={filterOpen}
-              aria-controls="filter-panel"
-            >
-              <SlidersHorizontal size={15} />
-              Filters{activeFilterCount ? ` · ${activeFilterCount}` : ""}
-            </button>
-          </div>
-
-          <SearchControls />
+        <div style={{ minWidth: 0 }}>
+          <SearchControls
+            onOpenFilters={() => setFilterOpen(true)}
+            activeFilterCount={activeFilterCount}
+            filtersOpen={filterOpen}
+          />
           <ResultsFeed />
-        </section>
+        </div>
       </div>
-    </main>
+    </section>
   );
 }
 
 function HomeClientContent() {
   const { getInitialState } = useUrlSync();
-  const initialState = getInitialState();
+  const { draft, hideLinkedPRs } = getInitialState();
 
+  // Filters from the URL must drive the first search too, not just pre-fill the panel.
   return (
-    <SearchProvider initialState={initialState}>
+    <SearchProvider initialState={{ draft, applied: draft, hideLinkedPRs }}>
       <SearchLayout />
     </SearchProvider>
   );
@@ -162,7 +78,7 @@ function HomeClientContent() {
 
 export function HomeClient() {
   return (
-    <Suspense fallback={<div style={{ minHeight: "60vh", background: "var(--gt-bg)" }} />}>
+    <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
       <HomeClientContent />
     </Suspense>
   );

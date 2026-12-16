@@ -126,7 +126,7 @@ export default function AboutPage() {
   };
 
   return (
-    <main style={{ maxWidth: 800, margin: "0 auto", padding: "40px 24px", lineHeight: 1.6 }}>
+    <main id="main-content" style={{ width: "100%", maxWidth: 800, margin: "0 auto", padding: "40px 24px", lineHeight: 1.6 }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

@@ -114,7 +114,7 @@ export function FocusBadge({ focusBadge }: Props) {
 
       <button
         type="button"
-        onClick={() => router.push(loopUrl)}
+        onClick={() => (loopUrl.startsWith("http") ? window.open(loopUrl, "_blank", "noopener") : router.push(loopUrl))}
         className="gt-focus-cta"
         style={{
           background: "var(--gt-primary)",
@@ -128,7 +128,9 @@ export function FocusBadge({ focusBadge }: Props) {
           whiteSpace: "nowrap",
         }}
       >
-        {config.label === "Galaxy Brain"
+        {focusBadge.key === "publicSponsor"
+          ? "Sponsor on GitHub →"
+          : config.label === "Galaxy Brain"
           ? "Find Discussions →"
           : config.label === "Starstruck"
             ? "Find popular projects →"

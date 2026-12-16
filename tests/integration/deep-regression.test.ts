@@ -190,7 +190,8 @@ describe("GitTrek Pre-Production Deep Regression & Stability Tests", () => {
       };
 
       const discussionCount = countActiveFilters(discussionFilters, false);
-      expect(discussionCount).toBe(2); // languages + contributionType 'discussion' (contributionType counts as 1 filter when discussion)
+      // The Issues/Discussions toggle is a tab, not a filter, so only `languages` counts.
+      expect(discussionCount).toBe(1);
     });
   });
 

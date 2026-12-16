@@ -1,3 +1,4 @@
+import { SPONSOR_URL } from "../site-copy";
 import type { UnifiedBadgeApiJson } from "@/lib/github/fetch-unified-badges";
 
 export type Trackability = "high" | "medium" | "none";
@@ -121,6 +122,7 @@ export const LOOP_URLS: Partial<Record<BadgeKey, string>> = {
   galaxyBrain: "/?discussions=true&zeroComments=true",
   yolo: "/?labels=bug&noAssignee=true&hideLinkedPRs=true",
   starstruck: "/?minStars=1000",
+  publicSponsor: SPONSOR_URL,
 };
 
 export type TierResult = {

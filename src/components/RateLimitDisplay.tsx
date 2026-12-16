@@ -66,71 +66,63 @@ export function RateLimitDisplay() {
       style={{ position: "relative", display: "flex", alignItems: "center" }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsHovered(true)}
+      onBlur={() => setIsHovered(false)}
     >
-      <div
+      <button
+        type="button"
+        aria-describedby={isHovered ? "gt-rl-tip" : undefined}
+        className="gt-mono"
         style={{
-          display: "flex", alignItems: "center", gap: 6,
+          display: "inline-flex", alignItems: "center", gap: 7, height: 30,
           background: "var(--gt-header-rl-bg)", border: "1px solid var(--gt-header-rl-border)",
-          borderRadius: 20, padding: "4px 12px", fontSize: 12, cursor: "help",
-          textDecoration: "underline dotted var(--gt-text-subtle)",
+          borderRadius: 999, padding: "0 11px", fontSize: 12, cursor: "help",
+          color: "var(--gt-header-rl-text)", fontVariantNumeric: "tabular-nums",
         }}
       >
-        {/* Status dot */}
         <span style={{
-          width: 8, height: 8, borderRadius: "50%",
+          width: 7, height: 7, borderRadius: "50%", flexShrink: 0,
           background: isLow ? "var(--gt-primary)" : "var(--gt-safe-text)",
-          display: "inline-block", flexShrink: 0,
-          boxShadow: isLow ? "0 0 4px rgba(249,115,22,0.6)" : "0 0 4px rgba(34,197,94,0.5)",
         }} />
-        <span style={{ color: "var(--gt-header-rl-text)", display: "flex", alignItems: "center", gap: 4 }}>
-          <span style={{ fontWeight: 700, color: isLow ? "var(--gt-primary)" : "var(--gt-text)" }}>
+        <span>
+          <strong style={{ fontWeight: 600, color: isLow ? "var(--gt-primary-text)" : "var(--gt-text)" }}>
             {rl.remaining.toLocaleString()}
-          </span>
-          {isUser ? " / hr" : " searches left"}
-          <span style={{ color: "var(--gt-text-subtle)", opacity: 0.6 }}>
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          </span>
+          </strong>
+          {isUser ? "/hr" : " searches"}
         </span>
         {timeLeft !== null && rl.remaining < rl.limit && timeLeft > 0 && (
-          <span style={{ color: "var(--gt-text-subtle)", fontFamily: "monospace" }}>
-            · {formatTime(timeLeft)}
-          </span>
+          <span style={{ color: "var(--gt-text-subtle)" }}>· {formatTime(timeLeft)}</span>
         )}
-      </div>
+      </button>
 
-      {/* Tooltip */}
       {isHovered && (
-        <div style={{
+        <div id="gt-rl-tip" role="tooltip" style={{
           position: "absolute", top: "100%", right: 0, marginTop: 10,
-          width: 290, padding: "14px 18px", background: "var(--gt-card)",
+          width: 290, padding: "14px 16px", background: "var(--gt-card)",
           border: "1px solid var(--gt-border-strong)", borderRadius: 12,
-          boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4)",
+          boxShadow: "var(--gt-shadow-pop)",
           fontSize: 12, color: "var(--gt-text-muted)",
-          zIndex: 9999, pointerEvents: "none", lineHeight: 1.5,
+          zIndex: 9999, pointerEvents: "none", lineHeight: 1.55,
           animation: "gt-fade-in 0.15s ease-out"
         }}>
           <strong style={{ color: "var(--gt-text)", display: "block", marginBottom: 6, fontSize: 13 }}>
-            {isUser ? "Your GitHub API Quota" : "Guest Search Quota"}
+            {isUser ? "Your GitHub API quota" : "Guest search quota"}
           </strong>
           {isUser ? (
             <>
               You have <strong>{rl.remaining.toLocaleString()}</strong> of {rl.limit.toLocaleString()} GraphQL requests left this hour.
-              <div style={{ marginTop: 8, padding: "8px", background: "rgba(255,255,255,0.03)", borderRadius: 6 }}>
-                Signed-in users get <strong>5,000 / hr</strong> — plenty for heavy usage.
-              </div>
             </>
           ) : (
             <>
-              <strong>{rl.remaining}</strong> of {rl.limit} guest searches remain.
-              <div style={{ marginTop: 8, padding: "8px", background: "rgba(255,255,255,0.03)", borderRadius: 6 }}>
-                • <strong>Sign in with GitHub</strong> for 5,000 / hr<br />
-                • Guest users share a limited pool
+              <strong>{rl.remaining}</strong> of {rl.limit} shared guest searches remain.
+              <div style={{ marginTop: 8, padding: "8px 10px", background: "var(--gt-surface)", borderRadius: 8 }}>
+                Sign in with GitHub for your own 5,000 requests/hr.
               </div>
             </>
           )}
           {timeLeft !== null && timeLeft > 0 && (
             <div style={{ marginTop: 8 }}>
-              Resets in <span style={{ color: "var(--gt-primary)", fontWeight: 600 }}>{formatTime(timeLeft)}</span>.
+              Resets in <span className="gt-mono" style={{ color: "var(--gt-primary-text)", fontWeight: 600 }}>{formatTime(timeLeft)}</span>.
             </div>
           )}
         </div>
