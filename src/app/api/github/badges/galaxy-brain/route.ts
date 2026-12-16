@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getToken } from "@/lib/auth/adapter";
-import { env } from "@/lib/env";
+import { getBotToken } from "@/lib/github/token-pool";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +18,7 @@ function graphqlHeaders(token: string) {
 }
 
 async function resolveToken() {
-  return (await getToken()) ?? env.GITHUB_BOT_TOKEN ?? null;
+  return (await getToken()) ?? getBotToken();
 }
 
 const GALAXY_BRAIN_QUERY = `

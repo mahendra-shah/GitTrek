@@ -17,7 +17,7 @@ export type IssueSearchFilters = {
   type?: "issue" | "discussion";
   activeMaintainer?: boolean;
   pairingRequested?: boolean;
-  sort?: "created" | "updated" | "comments";
+  sort?: "created" | "updated" | "comments" | "stars";
   order?: "asc" | "desc";
 };
 
@@ -30,6 +30,7 @@ export type RepoQuality = {
   isFork: boolean;
   hasContributing?: boolean;
   ownerType?: "Organization" | "User" | string;
+  language?: { name: string; color: string | null } | null;
 };
 
 export type IssueSearchItem = {
@@ -172,7 +173,13 @@ export function buildIssueSearchQuery(filters: IssueSearchFilters): QueryBuildRe
     // Stale-repo filtering is done correctly by filterByRepoQuality via repoPushedDays.
 
     if (filters.pairingRequested) {
-      optionalTokens.push(`("pair with me" OR "pairing" OR "pair") in:comments`);
+      // GitHub allows at most 5 AND/OR/NOT operators per query; the OR here counts too.
+      if (state.orCount + 1 <= MAX_BOOLEAN_OPS) {
+        optionalTokens.push(`("pair with me" OR pairing) in:comments`);
+        state.orCount += 1;
+      } else {
+        optionalTokens.push(`pairing in:comments`);
+      }
     }
 
     const labels = normalizeList(filters.labels);
@@ -219,6 +226,9 @@ export function buildIssueSearchQuery(filters: IssueSearchFilters): QueryBuildRe
 }
 
 
+/** "Active maintainer" = repo received a push in the last week (stricter than the default 30-day cutoff). */
+export const ACTIVE_MAINTAINER_DAYS = 7;
+
 export function filterByRepoQuality(
   items: IssueSearchItem[],
   filters: IssueSearchFilters
@@ -227,7 +237,9 @@ export function filterByRepoQuality(
   const maxStars = filters.maxStars ?? null;
   const minForks = filters.minForks ?? null;
   const maxForks = filters.maxForks ?? null;
-  const repoPushedDays = filters.repoPushedDays ?? null;
+  const repoPushedDays = filters.activeMaintainer
+    ? Math.min(filters.repoPushedDays ?? ACTIVE_MAINTAINER_DAYS, ACTIVE_MAINTAINER_DAYS)
+    : filters.repoPushedDays ?? null;
 
   const now = Date.now();
   const pushedCutoff = repoPushedDays

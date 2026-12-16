@@ -83,7 +83,8 @@ const FilterSchema = z.object({
   perPage: z.number().int().min(1).max(50).optional().default(20),
   page: z.number().int().min(1).optional().default(1),
   cursor: z.string().optional().nullable(),
-  sort: z.enum(["created", "updated", "comments"]).optional().default("created"),
+  // "stars" is sorted client-side (GitHub issue search can't sort by repo stars); fetch newest-first.
+  sort: z.enum(["created", "updated", "comments", "stars"]).optional().default("created"),
   order: z.enum(["asc", "desc"]).optional().default("desc"),
   type: z.enum(["issue", "discussion"]).optional().default("issue"),
   activeMaintainer: z.boolean().optional().default(false),
@@ -196,6 +197,9 @@ const GRAPHQL_ISSUE_QUERY = `
             isFork
             url
             hasContributingFile: object(expression: "HEAD:CONTRIBUTING.md") { id }
+            hasContributingGithub: object(expression: "HEAD:.github/CONTRIBUTING.md") { id }
+            hasContributingDocs: object(expression: "HEAD:docs/CONTRIBUTING.md") { id }
+            primaryLanguage { name color }
             owner { __typename }
           }
           timelineItems(first: 5, itemTypes: [CROSS_REFERENCED_EVENT, CONNECTED_EVENT]) {
@@ -360,8 +364,9 @@ async function searchGraphQL(token: string, q: string, filters: Filters, isPerso
         forks: node.repository.forkCount,
         pushedAt: node.repository.pushedAt,
         isFork: node.repository.isFork,
-        hasContributing: !!node.repository.hasContributingFile,
+        hasContributing: !!(node.repository.hasContributingFile || node.repository.hasContributingGithub || node.repository.hasContributingDocs),
         ownerType: node.repository.owner?.__typename,
+        language: node.repository.primaryLanguage ?? null,
       },
       assignees: isDiscussion ? [] : (node.assignees?.nodes || []),
       prStatus: isDiscussion
@@ -390,7 +395,7 @@ async function searchGraphQL(token: string, q: string, filters: Filters, isPerso
 async function searchREST(q: string, filters: Filters) {
   const searchUrl = new URL(`${API_BASE}/search/issues`);
   searchUrl.searchParams.set("q", q);
-  searchUrl.searchParams.set("sort", filters.sort);
+  searchUrl.searchParams.set("sort", filters.sort === "stars" ? "created" : filters.sort);
   searchUrl.searchParams.set("order", filters.order);
   searchUrl.searchParams.set("per_page", String(filters.perPage));
   searchUrl.searchParams.set("page", String(filters.page));
@@ -685,6 +690,8 @@ export async function POST(request: Request) {
       hasMore: finalHasMore,
       endCursor: finalEndCursor,
       warnings: qWarnings,
+      // The unauthenticated REST fallback has no repo stats, so stars/forks/push/CONTRIBUTING filters can't run.
+      quality_applied: !!token && !isDiscussion,
       rate_limit: searchResult.rateLimit
     };
 

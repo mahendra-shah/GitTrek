@@ -78,3 +78,12 @@ export const botTokenPool = new TokenPool({
     .map((t) => t.trim())
     .filter(Boolean),
 });
+
+/**
+ * The bot token for server-side callers that make a single request (badges, user lookup, OG).
+ * GITHUB_BOT_TOKEN may hold several comma-separated PATs; never send the raw env value as a
+ * Bearer token — always pick one healthy token from the pool.
+ */
+export function getBotToken(): string | null {
+  return botTokenPool.selectToken();
+}

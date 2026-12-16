@@ -1,4 +1,4 @@
-import { env } from "@/lib/env";
+import { getBotToken } from "./token-pool";
 
 const API_VERSION = "2022-11-28";
 
@@ -148,5 +148,5 @@ export async function fetchUnifiedBadgeData(token: string, username: string): Pr
 
 /** Resolve token for server-only callers (e.g. OG metadata). Returns null if unavailable. */
 export function resolveBotTokenForBadges(): string | null {
-  return env.GITHUB_BOT_TOKEN ?? null;
+  return getBotToken();
 }
