@@ -45,7 +45,6 @@ export function rarityForRepo(stars: number, hasRepoData: boolean): Rarity {
 export const XP = {
   mergedPR: 100,
   acceptedAnswer: 60,
-  coAuthoredPR: 80,
   starOnBestRepo: 2,
   badgeTier: 150,
 } as const;
@@ -69,7 +68,6 @@ function countFor(results: BadgeResult[], key: BadgeResult["key"]): number {
 export function computeXP(results: BadgeResult[]): number {
   const merged = countFor(results, "pullShark");
   const answers = countFor(results, "galaxyBrain");
-  const coAuthored = countFor(results, "pairExtraordinaire");
   const stars = Math.min(countFor(results, "starstruck"), STAR_XP_CAP);
   const tiers = results
     .filter(b => b.config.trackable !== "none")
@@ -77,7 +75,6 @@ export function computeXP(results: BadgeResult[]): number {
   return (
     merged * XP.mergedPR +
     answers * XP.acceptedAnswer +
-    coAuthored * XP.coAuthoredPR +
     stars * XP.starOnBestRepo +
     tiers * XP.badgeTier
   );
@@ -86,7 +83,7 @@ export function computeXP(results: BadgeResult[]): number {
 /** One-line explanation of the XP formula, for tooltips. */
 export const XP_FORMULA_TEXT =
   `XP is calculated from public GitHub activity: merged PRs ×${XP.mergedPR}, accepted answers ×${XP.acceptedAnswer}, ` +
-  `co-authored PRs ×${XP.coAuthoredPR}, stars on your best repo ×${XP.starOnBestRepo} (up to ${STAR_XP_CAP.toLocaleString()}), ` +
+  `stars on your best repo ×${XP.starOnBestRepo} (up to ${STAR_XP_CAP.toLocaleString()}), ` +
   `and ${XP.badgeTier} per badge tier.`;
 
 // ── Levels ────────────────────────────────────────────────────────────

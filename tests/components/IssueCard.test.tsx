@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { IssueCard, IssueItem } from '../../src/components/IssueCard';
 
@@ -37,6 +37,20 @@ describe('IssueCard Component', () => {
     expect(screen.getByText('Fix a crucial bug')).toBeInTheDocument();
     expect(screen.getByText('#123')).toBeInTheDocument();
     expect(screen.getByText('example/repo')).toBeInTheDocument();
+  });
+
+  it("shows the repository owner's avatar in the quest badge, falling back to the emoji", () => {
+    const { container } = render(<IssueCard issue={mockIssue} />);
+    const avatar = container.querySelector('.gt-gem .gt-gem-avatar') as HTMLImageElement;
+
+    expect(avatar).not.toBeNull();
+    expect(avatar.src).toContain('https://github.com/example.png');
+    // one avatar per card: the small duplicate next to the repo name is gone
+    expect(container.querySelectorAll('img')).toHaveLength(1);
+
+    // if the image fails, it hides itself so the rarity emoji underneath shows
+    fireEvent.error(avatar);
+    expect(avatar.style.display).toBe('none');
   });
 
   it('renders repository stats if not a guest and stats exist', () => {

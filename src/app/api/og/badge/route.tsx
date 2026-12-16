@@ -7,10 +7,10 @@ export const runtime = "edge";
 
 const TIER_PALETTE = {
   0: { primary: "#888888", secondary: "#444444", glow: "rgba(136,136,136,0.35)", label: "NOT EARNED" },
-  1: { primary: "#CD7F32", secondary: "#8B4513", glow: "rgba(205,127,50,0.5)", label: "BRONZE" },
-  2: { primary: "#C0C0C0", secondary: "#808080", glow: "rgba(192,192,192,0.5)", label: "SILVER" },
-  3: { primary: "#FFD700", secondary: "#B8860B", glow: "rgba(255,215,0,0.6)", label: "GOLD" },
-  4: { primary: "#E5E4E2", secondary: "#9E9E9E", glow: "rgba(229,228,226,0.55)", label: "PLATINUM" },
+  1: { primary: "#A78BFA", secondary: "#5B21B6", glow: "rgba(167,139,250,0.5)", label: "BASE" },
+  2: { primary: "#CD7F32", secondary: "#8B4513", glow: "rgba(205,127,50,0.5)", label: "BRONZE" },
+  3: { primary: "#C0C0C0", secondary: "#808080", glow: "rgba(192,192,192,0.5)", label: "SILVER" },
+  4: { primary: "#FFD700", secondary: "#B8860B", glow: "rgba(255,215,0,0.6)", label: "GOLD" },
 } as const;
 
 export async function GET(req: NextRequest) {

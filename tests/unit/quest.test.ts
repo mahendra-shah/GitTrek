@@ -40,9 +40,9 @@ describe('computeXP', () => {
   });
 
   it('adds activity and badge tiers with the advertised weights', () => {
-    // 2 merged PRs → Pull Shark tier 1; 1 answer → Galaxy Brain tier 1
-    const xp = computeXP(results({ merged: 2, answers: 1 }));
-    expect(xp).toBe(2 * XP.mergedPR + 1 * XP.acceptedAnswer + 2 * XP.badgeTier);
+    // 2 merged PRs → Pull Shark base tier; 2 answers → Galaxy Brain base tier (it needs 2)
+    const xp = computeXP(results({ merged: 2, answers: 2 }));
+    expect(xp).toBe(2 * XP.mergedPR + 2 * XP.acceptedAnswer + 2 * XP.badgeTier);
   });
 
   it('caps the star contribution', () => {
@@ -82,5 +82,14 @@ describe('levelInfo', () => {
     expect(titleForLevel(1)).toBe('Wanderer');
     expect(titleForLevel(7)).toBe('Merge Knight');
     expect(titleForLevel(99)).toBe('Open Source Legend');
+  });
+
+  it("does not count Pair Extraordinaire, which GitTrek cannot verify", () => {
+    // pair: 10 would be Bronze on GitHub; GitTrek must not turn an unverifiable number into XP
+    expect(computeXP(results({ pair: 10 }))).toBe(0);
+  });
+
+  it("a Silver-tier Pull Shark profile (262 public merged PRs) scores 262 PRs + 3 tiers", () => {
+    expect(computeXP(results({ merged: 262 }))).toBe(262 * XP.mergedPR + 3 * XP.badgeTier);
   });
 });

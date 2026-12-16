@@ -33,11 +33,8 @@ async function gqlFetch(token: string, query: string, variables: Record<string, 
 
 /** Single GraphQL round-trip for PR-based badges + user aggregates. */
 const CORE_BADGES_QUERY = `
-  query CoreBadges($login: String!, $pullSharkQuery: String!, $yoloQuery: String!, $pairQuery: String!) {
+  query CoreBadges($login: String!, $pullSharkQuery: String!, $yoloQuery: String!) {
     pullShark: search(query: $pullSharkQuery, type: ISSUE, first: 1) {
-      issueCount
-    }
-    pairExtraordinaire: search(query: $pairQuery, type: ISSUE, first: 1) {
       issueCount
     }
     yolo: search(query: $yoloQuery, type: ISSUE, first: 1) {
@@ -120,13 +117,11 @@ export async function fetchUnifiedBadgeData(token: string, username: string): Pr
       login: username,
       pullSharkQuery: `is:pr is:merged author:${username}`,
       yoloQuery: `is:pr is:merged author:${username} review:none`,
-      pairQuery: `is:pr is:merged co-authored-by:${username}`,
     }),
     fetchStarstruck(token, username),
   ]);
 
   const pullSharkCount: number = coreData?.pullShark?.issueCount ?? 0;
-  const pairCount: number = coreData?.pairExtraordinaire?.issueCount ?? 0;
   const yoloCount: number = coreData?.yolo?.issueCount ?? 0;
   const answerCount: number = coreData?.user?.repositoryDiscussionComments?.totalCount ?? 0;
   const sponsoringCount: number = coreData?.user?.sponsoring?.totalCount ?? 0;
@@ -135,7 +130,7 @@ export async function fetchUnifiedBadgeData(token: string, username: string): Pr
 
   return {
     pullShark: { count: pullSharkCount },
-    pairExtraordinaire: { count: pairCount },
+    pairExtraordinaire: { count: 0 }, // not computable from public data; the card is marked "not trackable"
     starstruck: { maxStars: starstruck.maxStars, repoName: starstruck.repoName },
     galaxyBrain: { answerCount },
     yolo: { count: yoloCount, isEarned: yoloCount > 0 },

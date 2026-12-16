@@ -83,7 +83,7 @@ export function TrophyCard({ badge, loopUrl, username, isHighlighted, shareCardD
           </span>
           {isMaxed
             ? <span style={{ color: "var(--gt-gold-text)" }}>Complete ✓</span>
-            : nextLabel && <span>{needed.toLocaleString()} to {multiTier || tier > 0 ? nextLabel : "unlock"}</span>}
+            : nextLabel && <span>{needed.toLocaleString()} to {tier > 0 ? nextLabel : "unlock"}</span>}
         </div>
       ) : (
         <p>{config.description}</p>

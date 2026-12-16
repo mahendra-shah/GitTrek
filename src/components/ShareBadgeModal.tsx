@@ -29,10 +29,10 @@ type Props = {
 
 const TIER_META = {
   0: { primary: "#888", secondary: "#333", accent: "#aaa", glow: "rgba(136,136,136,0.25)", glowSoft: "rgba(136,136,136,0.10)", label: "NOT EARNED", text: "#aaa" },
-  1: { primary: "#CD7F32", secondary: "#7A4310", accent: "#E8B179", glow: "rgba(205,127,50,0.45)", glowSoft: "rgba(205,127,50,0.15)", label: "BRONZE", text: "#F5C896" },
-  2: { primary: "#C0C0C0", secondary: "#606060", accent: "#E8EAEE", glow: "rgba(220,222,228,0.45)", glowSoft: "rgba(220,222,228,0.15)", label: "SILVER", text: "#F0F2F6" },
-  3: { primary: "#FFD700", secondary: "#7A6000", accent: "#FFE769", glow: "rgba(255,215,0,0.55)", glowSoft: "rgba(255,215,0,0.18)", label: "GOLD", text: "#FFE769" },
-  4: { primary: "#E8E6E1", secondary: "#7A7770", accent: "#F2F1EF", glow: "rgba(232,230,225,0.50)", glowSoft: "rgba(232,230,225,0.18)", label: "PLATINUM", text: "#F2F1EF" },
+  1: { primary: "#A78BFA", secondary: "#4C1D95", accent: "#C4B5FD", glow: "rgba(167,139,250,0.45)", glowSoft: "rgba(167,139,250,0.15)", label: "BASE", text: "#DDD6FE" },
+  2: { primary: "#CD7F32", secondary: "#7A4310", accent: "#E8B179", glow: "rgba(205,127,50,0.45)", glowSoft: "rgba(205,127,50,0.15)", label: "BRONZE", text: "#F5C896" },
+  3: { primary: "#C0C0C0", secondary: "#606060", accent: "#E8EAEE", glow: "rgba(220,222,228,0.45)", glowSoft: "rgba(220,222,228,0.15)", label: "SILVER", text: "#F0F2F6" },
+  4: { primary: "#FFD700", secondary: "#7A6000", accent: "#FFE769", glow: "rgba(255,215,0,0.55)", glowSoft: "rgba(255,215,0,0.18)", label: "GOLD", text: "#FFE769" },
 } as const;
 
 function buildTweetText(b: Props["badge"]): string {
